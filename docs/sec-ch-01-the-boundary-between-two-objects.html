@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 1 The boundary between two objects | Spatial Image Analysis in R</title>
+<meta name="author" content="R. Heller">
+<meta name="description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The number of objects in a section was to be determined from an intensity image. Along a horizontal line through two adjacent objects the...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Chapter 1 The boundary between two objects | Spatial Image Analysis in R">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://cttir.github.io/spatial-image-analysis-in-r/sec-ch-01-the-boundary-between-two-objects.html">
+<meta property="og:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover.png">
+<meta property="og:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The number of objects in a section was to be determined from an intensity image. Along a horizontal line through two adjacent objects the...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 1 The boundary between two objects | Spatial Image Analysis in R">
+<meta name="twitter:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The number of objects in a section was to be determined from an intensity image. Along a horizontal line through two adjacent objects the...">
+<meta name="twitter:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover.png">
+<!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link rel="stylesheet" href="style/font-awesome.min.css">
+<script defer src="style/measure.js"></script><script src="style/vendor/autocomplete.jquery.min.js"></script><script src="style/vendor/mark.min.js"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Segmentation, Neighbourhoods and Spatial Variation">Spatial Image Analysis in R</a>:
+        <small class="text-muted">Segmentation, Neighbourhoods and Spatial Variation</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-laboratory.html">Laboratory guide</a></li>
+<li><a class="active" href="sec-ch-01-the-boundary-between-two-objects.html"><span class="header-section-number">1</span> The boundary between two objects</a></li>
+<li><a class="" href="sec-ch-02-merging-and-splitting-objects.html"><span class="header-section-number">2</span> Merging and splitting objects</a></li>
+<li><a class="" href="sec-ch-03-keeping-track-of-the-same-object-across-tiles.html"><span class="header-section-number">3</span> Keeping track of the same object across tiles</a></li>
+<li><a class="" href="sec-ch-04-denominators-for-a-positive-signal.html"><span class="header-section-number">4</span> Denominators for a positive signal</a></li>
+<li><a class="" href="sec-ch-05-the-denominator-of-the-mean-degree.html"><span class="header-section-number">5</span> The denominator of the mean degree</a></li>
+<li><a class="" href="sec-ch-06-comparing-independent-images.html"><span class="header-section-number">6</span> Comparing independent images</a></li>
+<li><a class="" href="sec-resources.html">Tutorial index</a></li>
+<li><a class="" href="sec-colophon.html">Colophon</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/CTTIR/spatial-image-analysis-in-r">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="sec-ch-01-the-boundary-between-two-objects" class="section level1" number="1">
+<h1>
+<span class="header-section-number">1</span> The boundary between two objects<a class="anchor" aria-label="anchor" href="#sec-ch-01-the-boundary-between-two-objects"><i class="fas fa-link"></i></a>
+</h1><nav aria-label="Book downloads" class="book-downloads"><a href="spatial-image-analysis-in-r.pdf">Entire book (PDF)</a> · <a href="spatial-image-analysis-in-r.epub">Entire book (EPUB)</a> · <a href="downloads/chapters/sec-ch-01-the-boundary-between-two-objects.pdf">Chapter 1 (PDF)</a> · <a href="downloads/chapters/sec-ch-01-the-boundary-between-two-objects.epub">Chapter 1 (EPUB)</a></nav>
+<!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21</em></p>
+</div>
+<!-- page-provenance:end -->
+<p>The number of objects in a section was to be determined from an intensity image. Along a horizontal line through two adjacent objects the intensity decreased from eight to four and subsequently increased to nine. With a lower limit of four the two maxima belonged to the same connected region. Increasing the limit to five separated the two maxima whilst excluding only one additional pixel.</p>
+<p>The example illustrates the distinction between the area occupied by an object and the number of objects. A change affecting a small proportion of the area may have a substantial effect on the count. The direction of this effect depends on whether the excluded pixels were situated at the margin or at a narrow connection between two regions.</p>
+<p>The line profile provides a simple reference for a segmentation of the entire image. Indicate the position of the profile in the image. An alternative path around the lower intensity pixel may connect the regions in two dimensions. A decision based on the line alone would then be insufficient.</p>
+<div id="sec-ch-01-the-boundary-between-two-objects-calculation" class="section level2" number="1.1">
+<h2>
+<span class="header-section-number">1.1</span> Calculation in R<a class="anchor" aria-label="anchor" href="#sec-ch-01-the-boundary-between-two-objects-calculation"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">6</span>,<span class="fl">8</span>,<span class="fl">7</span>,<span class="fl">4</span>,<span class="fl">7</span>,<span class="fl">9</span>,<span class="fl">6</span>,<span class="fl">2</span>,<span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">cut</span> <span class="op">&lt;-</span> <span class="fl">2</span><span class="op">:</span><span class="fl">8</span></span>
+<span><span class="va">count</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">FALSE</span>,<span class="va">x</span> <span class="op">&gt;=</span> <span class="va">z</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Level <span class="op">=</span> <span class="va">cut</span>,</span>
+<span>  Pixels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">cut</span>,<span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;=</span> <span class="va">z</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/integer.html">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  Objects <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">cut</span>,<span class="va">count</span>,<span class="fu"><a href="https://rdrr.io/r/base/integer.html">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu">count</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span>, <span class="fu">count</span><span class="op">(</span><span class="fl">5</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="right">Level</th>
+<th align="right">Pixels</th>
+<th align="right">Objects</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">2</td>
+<td align="right">8</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">3</td>
+<td align="right">7</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="right">4</td>
+<td align="right">7</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">5</td>
+<td align="right">6</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="right">7</td>
+<td align="right">4</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">2</td>
+</tr>
+</tbody>
+</table></div>
+<div class="measurement" data-lab="1" data-section="B1"></div>
+</div>
+<div id="sec-ch-01-the-boundary-between-two-objects-comparison" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> Labels in the segmented image<a class="anchor" aria-label="anchor" href="#sec-ch-01-the-boundary-between-two-objects-comparison"><i class="fas fa-link"></i></a>
+</h2>
+<p>The segmentation returned by segmantR is examined column by column. The entries are integer labels assigned to individual regions. The largest label in a column may change if the regions are numbered in the opposite order. The number of occupied pixels, in contrast, is invariant to a permutation of positive labels. Use this property to check a proposed summary of a labelled image.</p>
+<p class="lab-links"><a href="labs/1/calculation.R" download>Calculation in R</a> · <a href="labs/1/example.R" download>Complete R script</a> · <a href="labs/1/observations.csv" download>Data</a> · <a href="labs/1/comparison.csv" download>Results</a> · <a href="labs/1/comparison.png" download>Figure</a></p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/segmantR">segmantR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="va">pixels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">400</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">20</span>, ncol <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu">new_sg_image</span><span class="op">(</span><span class="va">pixels</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">sg_segment_watershed</span><span class="op">(</span><span class="va">img</span>, seed_method <span class="op">=</span> <span class="st">"distance"</span>, h <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Keep a numeric extract of the result for the comparison.</span></span>
+<span><span class="va">field</span> <span class="op">&lt;-</span> <span class="va">result</span><span class="op">$</span><span class="va">labels</span></span>
+<span><span class="va">dims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">field</span><span class="op">)</span></span>
+<span><span class="va">last</span> <span class="op">&lt;-</span> <span class="va">dims</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">dims</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">field</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="va">last</span><span class="op">)</span></span>
+<span><span class="va">pick</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">last</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fl">12</span>, <span class="va">last</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="va">z</span><span class="op">[</span>, <span class="va">pick</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">z</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html">is.finite</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span><span class="va">good</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="va">z</span><span class="op">[</span>, <span class="va">good</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">pick</span> <span class="op">&lt;-</span> <span class="va">pick</span><span class="op">[</span><span class="va">good</span><span class="op">]</span></span>
+<span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Index <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">pick</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  Plane <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">pick</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span>, Value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Plane <span class="op">=</span> <span class="va">pick</span>, Count <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  Mean <span class="op">=</span> <span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowMeans2.html">colMeans2</a></span><span class="op">(</span><span class="va">z</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  Median <span class="op">=</span> <span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowMedians.html">colMedians</a></span><span class="op">(</span><span class="va">z</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  Peak <span class="op">=</span> <span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowRanges.html">colMaxs</a></span><span class="op">(</span><span class="va">z</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html">all.equal</a></span><span class="op">(</span><span class="va">tab</span><span class="op">$</span><span class="va">Mean</span>, <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="va">z</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Explore each position before reducing the data to one number per plane.</span></span>
+<span><span class="co"># cap the number of row positions used in the display only</span></span>
+<span><span class="va">x_count</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span></span>
+<span><span class="va">show_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">x_count</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fl">180L</span>, <span class="va">x_count</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tiles</span> <span class="op">&lt;-</span> <span class="va">dat</span><span class="op">[</span><span class="va">dat</span><span class="op">$</span><span class="va">Index</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">show_rows</span>, <span class="op">]</span></span>
+<span><span class="va">tiles</span><span class="op">$</span><span class="va">Position</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">tiles</span><span class="op">$</span><span class="va">Index</span>, <span class="va">show_rows</span><span class="op">)</span></span>
+<span><span class="va">tiles</span><span class="op">$</span><span class="va">Band</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">tiles</span><span class="op">$</span><span class="va">Plane</span>, <span class="va">pick</span><span class="op">)</span></span>
+<span><span class="va">summary_map</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">tiles</span>,</span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Band</span>, y <span class="op">=</span> <span class="va">Position</span>, fill <span class="op">=</span> <span class="va">Value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_raster</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">pick</span><span class="op">)</span>, labels <span class="op">=</span> <span class="va">pick</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html">scale_fill_viridis_c</a></span><span class="op">(</span>na.value <span class="op">=</span> <span class="st">"#CBD3DD"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Selected index"</span>, y <span class="op">=</span> <span class="st">"Displayed row"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">summary_map</span><span class="op">)</span></span>
+<span><span class="co"># Check coverage and centre each plane independently.</span></span>
+<span><span class="va">residual</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html">sweep</a></span><span class="op">(</span><span class="va">z</span>, <span class="fl">2</span>, <span class="va">tab</span><span class="op">$</span><span class="va">Median</span>, FUN <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
+<span><span class="va">spread</span> <span class="op">&lt;-</span> <span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowSds.html">colMads</a></span><span class="op">(</span><span class="va">z</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, constant <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Plane <span class="op">=</span> <span class="va">pick</span>, Missing <span class="op">=</span> <span class="va">x_count</span> <span class="op">-</span> <span class="va">tab</span><span class="op">$</span><span class="va">Count</span>,</span>
+<span>                 MedianAbsoluteDeviation <span class="op">=</span> <span class="va">spread</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="fu">matrixStats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/matrixStats/man/rowMedians.html">colMedians</a></span><span class="op">(</span><span class="va">residual</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span></span>
+<span>          <span class="fl">1e-8</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">tab</span><span class="op">$</span><span class="va">Peak</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html">requireNamespace</a></span><span class="op">(</span><span class="st">"plotly"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu">plotly</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/plotly/man/ggplotly.html">ggplotly</a></span><span class="op">(</span><span class="va">summary_map</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">tab</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Plane</th>
+<th align="right">Count</th>
+<th align="right">Mean</th>
+<th align="right">Median</th>
+<th align="right">Peak</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td align="right">20</td>
+<td align="right">7.5</td>
+<td align="right">2</td>
+<td align="right">30</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td align="right">20</td>
+<td align="right">9.45</td>
+<td align="right">2</td>
+<td align="right">30</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td align="right">20</td>
+<td align="right">10.05</td>
+<td align="right">9</td>
+<td align="right">23</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td align="right">20</td>
+<td align="right">10.75</td>
+<td align="right">16</td>
+<td align="right">23</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td align="right">20</td>
+<td align="right">10.85</td>
+<td align="right">16</td>
+<td align="right">23</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td align="right">20</td>
+<td align="right">12.2</td>
+<td align="right">17</td>
+<td align="right">23</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td align="right">20</td>
+<td align="right">12.25</td>
+<td align="right">17</td>
+<td align="right">23</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td align="right">20</td>
+<td align="right">15.35</td>
+<td align="right">15</td>
+<td align="right">23</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td align="right">20</td>
+<td align="right">16.45</td>
+<td align="right">16.5</td>
+<td align="right">27</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td align="right">20</td>
+<td align="right">16.35</td>
+<td align="right">14</td>
+<td align="right">28</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td align="right">20</td>
+<td align="right">16.5</td>
+<td align="right">14</td>
+<td align="right">31</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td align="right">20</td>
+<td align="right">16.5</td>
+<td align="right">19</td>
+<td align="right">29</td>
+</tr>
+</tbody>
+</table></div>
+<div class="float">
+<img src="images/1.png" style="width:84.0%" alt="Labels in the segmented image. The rows correspond to the preceding comparison table."><div class="figcaption">Labels in the segmented image. The rows correspond to the preceding comparison table.</div>
+</div>
+<p>The <a href="https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/1/example.R">complete R script</a> includes the data preparation and plotting commands. See also <a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-watershed.html">Marker-controlled watershed segmentation · segmantR</a>.</p>
+</div>
+<div id="sec-ch-01-the-boundary-between-two-objects-exercise" class="section level2" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> Exercise<a class="anchor" aria-label="anchor" href="#sec-ch-01-the-boundary-between-two-objects-exercise"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>How sensitive is the count to one additional pixel?</strong></p>
+<p>Change the intensity at the centre of the profile from four to five. At a threshold of five the two regions are now connected. On increasing the threshold to six, the connection is lost. For this profile the transition has been displaced by one intensity unit. Displaying the count over a range of thresholds helps to locate such a transition and to assess its relevance to a comparison between images.</p>
+</div>
+<div id="sec-ch-01-the-boundary-between-two-objects-review" class="section level2" number="1.4">
+<h2>
+<span class="header-section-number">1.4</span> For reviewers<a class="anchor" aria-label="anchor" href="#sec-ch-01-the-boundary-between-two-objects-review"><i class="fas fa-link"></i></a>
+</h2>
+<p>Which feature of a region was used to separate adjacent objects? Inspect a section containing both isolated and touching objects. Verify that background is excluded from the count. The mean of the numerical identifiers in a label image has no interpretation as a measure of object size.</p>
+
+</div>
+</div>
+<button hidden type="button" id="mode-switch" aria-label="Colour mode"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><script>
+  document.addEventListener("DOMContentLoaded", async function () {
+    var source = document.getElementById("book-source");
+    var extra = source && source.closest(".book-extra");
+    if (!extra) return;
+    try {
+      var response = await fetch("downloads.json");
+      if (!response.ok) return;
+      var files = await response.json();
+      // Chapter downloads come from the shared panel under each chapter title.
+      var candidates = [
+        ["spatial-image-analysis-in-r.pdf", "Entire book (PDF)"],
+        ["spatial-image-analysis-in-r.epub", "Entire book (EPUB)"]
+      ];
+      var available = candidates.filter(function (item) { return files.includes(item[0]); });
+      if (!available.length) return;
+      var wrap = document.createElement("div");
+      wrap.className = "book-downloads";
+      var heading = document.createElement("h6");
+      heading.textContent = "Downloads";
+      wrap.appendChild(heading);
+      var list = document.createElement("ul");
+      list.className = "list-unstyled";
+      available.forEach(function (item) {
+        var li = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = item[0]; link.textContent = item[1];
+        li.appendChild(link); list.appendChild(li);
+      });
+      wrap.appendChild(list);
+      extra.parentNode.insertBefore(wrap, extra);
+    } catch (error) {
+      // An unavailable inventory means there are no verified download links.
+    }
+  });
+</script><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav><div class="chapter-nav">
+<div class="prev"><a href="sec-laboratory.html">Laboratory guide</a></div>
+<div class="next"><a href="sec-ch-02-merging-and-splitting-objects.html"><span class="header-section-number">2</span> Merging and splitting objects</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#sec-ch-01-the-boundary-between-two-objects"><span class="header-section-number">1</span> The boundary between two objects</a></li>
+<li><a class="nav-link" href="#sec-ch-01-the-boundary-between-two-objects-calculation"><span class="header-section-number">1.1</span> Calculation in R</a></li>
+<li><a class="nav-link" href="#sec-ch-01-the-boundary-between-two-objects-comparison"><span class="header-section-number">1.2</span> Labels in the segmented image</a></li>
+<li><a class="nav-link" href="#sec-ch-01-the-boundary-between-two-objects-exercise"><span class="header-section-number">1.3</span> Exercise</a></li>
+<li><a class="nav-link" href="#sec-ch-01-the-boundary-between-two-objects-review"><span class="header-section-number">1.4</span> For reviewers</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/chapters/01-the-boundary-between-two-objects.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/CTTIR/spatial-image-analysis-in-r/edit/main/chapters/01-the-boundary-between-two-objects.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Spatial Image Analysis in R</strong>: Segmentation, Neighbourhoods and Spatial Variation" was written by R. Heller. It was last built on 2026-12-21.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

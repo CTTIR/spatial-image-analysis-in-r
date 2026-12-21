@@ -1,0 +1,94 @@
+# Keeping track of the same object across tiles {#sec-ch-03-keeping-track-of-the-same-object-across-tiles}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The first tile covered the interval from 0 to 110 and the second from 90 to 200 micrometres. A centre at position 98 in the first tile was recorded at position 8 relative to the second tile. The same applied to a centre at position 105. Counting all six records would therefore overestimate the number of distinct objects by two.
+
+The local coordinates were transformed prior to the comparison. The first tile was used for centres to the left of 100 micrometres and the second tile for those at or to the right of this boundary. This convention assigned a centre situated exactly on the boundary to one tile. For a common object the local identifier and the tile identifier were retained until completion of the comparison.
+
+In the constructed example the two estimates of the centre coincide. If an object is truncated, its centre may differ between the two tiles. A difference of only a few micrometres may then result in either two retained observations or no observation. Inspect the objects in the overlap before calculating their density.
+
+## Calculation in R {#sec-ch-03-keeping-track-of-the-same-object-across-tiles-calculation}
+
+```r
+tile <- rep(1:2,each=3)
+local.x <- c(42,98,105,8,15,73)
+global.x <- local.x + c(0,90)[tile]
+keep <- ifelse(tile==1,global.x<100,global.x>=100)
+out <- data.frame(Tile=tile,Local=local.x,Global=global.x,Keep=as.integer(keep))
+stopifnot(sum(keep)==4,!anyDuplicated(global.x[keep]))
+print(out)
+```
+
+| Tile | Local | Global | Keep |
+| ---: | ---: | ---: | ---: |
+| 1 | 42 | 42 | 1 |
+| 1 | 98 | 98 | 1 |
+| 1 | 105 | 105 | 0 |
+| 2 | 8 | 98 | 0 |
+| 2 | 15 | 105 | 1 |
+| 2 | 73 | 163 | 1 |
+
+```{=html}
+<div class="measurement" data-lab="3" data-section="B3"></div>
+```
+
+## Distribution of the retained areas {#sec-ch-03-keeping-track-of-the-same-object-across-tiles-comparison}
+
+In cellspecR the areas in the combined object table are extracted after merging the tiles. The first observation in the ordered series of 80 areas accounts for 1.25% of the observations. The empirical proportion at or below an observed area increases by more than this amount in the presence of ties. An excess of small areas near the margins warrants comparison with the original objects.
+
+```{=html}
+<p class="lab-links"><a href="labs/3/calculation.R" download>Calculation in R</a> · <a href="labs/3/example.R" download>Complete R script</a> · <a href="labs/3/observations.csv" download>Data</a> · <a href="labs/3/comparison.csv" download>Results</a> · <a href="labs/3/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(cellspecR)
+set.seed(2026)
+tile_bounds <- data.frame(tile_id = "tile-1", xmin = 0, xmax = 10000, ymin = 0, ymax = 10000)
+result <- cs_merge_tiles(list(cs_example()), tile_bounds)
+
+# Keep a numeric extract of the result for the comparison.
+field <- result$cells$area
+v <- as.numeric(field)
+dat <- data.frame(Index = seq_along(v), Value = v)
+dat <- dplyr::filter(dat, is.finite(Value))
+prob <- seq(0, 1, by = 0.1)
+tab <- data.frame(Percent = round(100 * prob),
+  Linear = as.numeric(quantile(dat$Value, prob, type = 7)),
+  Observed = as.numeric(quantile(dat$Value, prob, type = 1)))
+tab$AtOrBelow <- ecdf(dat$Value)(tab$Linear)
+stopifnot(isTRUE(all.equal(tab$Linear[6], median(dat$Value))))
+print(tab, row.names = FALSE)
+```
+
+| Percent | Linear | Observed | AtOrBelow |
+| --- | ---: | ---: | ---: |
+| 0 | 29.16 | 29.16 | 0.0125 |
+| 10 | 41.022 | 40.623 | 0.1 |
+| 20 | 49.497 | 48.813 | 0.2 |
+| 30 | 53.763 | 53.953 | 0.3 |
+| 40 | 59.346 | 58.891 | 0.4 |
+| 50 | 65.352 | 64.038 | 0.5 |
+| 60 | 70.079 | 70.223 | 0.6 |
+| 70 | 75.11 | 75.66 | 0.7 |
+| 80 | 79.835 | 79.648 | 0.8 |
+| 90 | 89.95 | 89.874 | 0.9 |
+| 100 | 128.35 | 128.35 | 1 |
+
+![Distribution of the retained areas. The rows correspond to the preceding comparison table.](images/3.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/3/example.R) includes the data preparation and plotting commands. See also [Merge tiled cellspec objects using centroid ownership · cellspecR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-merge-tiles.html).
+
+## Exercise {#sec-ch-03-keeping-track-of-the-same-object-across-tiles-exercise}
+
+**What if the two centres differ by four micrometres?**
+
+For the object recorded at 98 in the first tile, replace the local coordinate of eight in the second tile by twelve. The second estimate is now 102. Both observations are retained by the boundary rule. Interchanging the estimates places the centre outside the retained area in both tiles. A comparison of the full outlines can help to resolve the two observations before applying a boundary rule.
+
+## For reviewers {#sec-ch-03-keeping-track-of-the-same-object-across-tiles-review}
+
+Can the origin of an object in the combined table be traced to its tile? Verify the overlap width, the transformation of local coordinates and the rule used when two observations represent the same object. Include objects close to the merging boundary in an independent review.

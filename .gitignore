@@ -1,0 +1,12 @@
+/.Rhistory
+/.RData
+/.Rproj.user/
+/_bookdown_files/
+/spatial-image-analysis-in-r.Rmd
+/spatial-image-analysis-in-r.knit.md
+/spatial-image-analysis-in-r.html
+*.log
+*.aux
+*.tex.tmp
+__pycache__/
+.Rproj.user

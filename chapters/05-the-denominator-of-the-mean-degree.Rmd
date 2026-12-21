@@ -1,0 +1,90 @@
+# The denominator of the mean degree {#sec-ch-05-the-denominator-of-the-mean-degree}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Four objects were situated at the corners of a square of side length one. A fifth object was situated at a distance exceeding three units from each of the four corners. At a radius of 1.1 the four objects in the square had two neighbours each. The fifth had none.
+
+Each of the four edges contributes to the degree of two vertices. The mean number of neighbours was therefore 8/5, or 1.6. A list containing only the end points of the four edges comprises four distinct identifiers. Calculating the mean using this list increases the estimate to 2.0. The discrepancy results from exclusion of the isolated object.
+
+Increasing the radius to 1.5 introduces two diagonal connections. At this distance the mean degree of the four objects in the square increases from two to three. Check the contribution of the fifth object before interpreting changes in the mean across a series of images. The probability of isolation can depend on the area examined and on distance from the boundary.
+
+## Calculation in R {#sec-ch-05-the-denominator-of-the-mean-degree-calculation}
+
+```r
+xy <- rbind(c(0,0),c(1,0),c(0,1),c(1,1),c(5,5))
+d <- as.matrix(dist(xy))
+diag(d) <- Inf
+degree <- function(r) {
+  g <- rowSums(d <= r)
+  c(Edges=sum(g)/2, All=mean(g), Square=mean(g[1:4]))
+}
+r <- c(.9,1,1.1,1.4,1.5)
+out <- data.frame(Radius=r,t(vapply(r,degree,numeric(3))))
+stopifnot(out$All[3]==1.6,out$Square[5]==3)
+print(out)
+```
+
+| Radius | Edges | All | Square |
+| ---: | ---: | ---: | ---: |
+| 0.9 | 0 | 0 | 0 |
+| 1 | 4 | 1.6 | 2 |
+| 1.1 | 4 | 1.6 | 2 |
+| 1.4 | 4 | 1.6 | 2 |
+| 1.5 | 6 | 2.4 | 3 |
+
+```{=html}
+<div class="measurement" data-lab="5" data-section="B5"></div>
+```
+
+## Preserving vertices in igraph {#sec-ch-05-the-denominator-of-the-mean-degree-comparison}
+
+The second example contains eight objects. The edge list is obtained from cellspecR and supplied to igraph together with a complete vertex table. The eighth object has no neighbour. The sum of the degrees is unchanged if this object is omitted. The denominator for the mean and the number of connected components both change. The comparison can be repeated after deliberately omitting the vertex table.
+
+```{=html}
+<p class="lab-links"><a href="labs/5/calculation.R" download>Calculation in R</a> · <a href="labs/5/example.R" download>Complete R script</a> · <a href="labs/5/observations.csv" download>Data</a> · <a href="labs/5/comparison.csv" download>Results</a> · <a href="labs/5/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(cellspecR)
+set.seed(2026)
+x <- cs_example()
+ids <- as.character(head(cs_cells(x)$cell_id, 8))
+# Supply a small undirected edge list for a demonstration of degree.
+x$adjacency <- data.frame(from = ids[c(1:6,2,4)], to = ids[c(2:7,5,7)])
+dat <- cs_adjacency(x)
+g <- igraph::graph_from_data_frame(dat, directed = FALSE,
+                                    vertices = ids)
+tab <- data.frame(Vertex = seq_along(ids), Degree = igraph::degree(g),
+                  Bridges = igraph::betweenness(g, normalized = FALSE))
+stopifnot(sum(tab$Degree) == 2 * nrow(dat))
+print(tab, row.names = FALSE)
+```
+
+| Vertex | Degree | Bridges |
+| --- | ---: | ---: |
+| 1 | 1 | 0 |
+| 2 | 3 | 5.8333 |
+| 3 | 2 | 1.6667 |
+| 4 | 3 | 4 |
+| 5 | 3 | 5.5 |
+| 6 | 2 | 1.1667 |
+| 7 | 2 | 0.83333 |
+| 8 | 0 | 0 |
+
+![Preserving vertices in igraph. The rows correspond to the preceding comparison table.](images/5.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/5/example.R) includes the data preparation and plotting commands. See also [Keeping isolated vertices in an adjacency graph · cellspecR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-adjacency.html).
+
+## Exercise {#sec-ch-05-the-denominator-of-the-mean-degree-exercise}
+
+**What happens at the diagonal of the square?**
+
+The length of a diagonal is the square root of two. At a radius of 1.4 only the four sides are present. At 1.5 both diagonals are included. The sum of the degrees increases by four, as each additional edge has two ends. With the isolated point retained, the change in mean degree is 4/5. Compare this with the change of one obtained for the square alone.
+
+## For reviewers {#sec-ch-05-the-denominator-of-the-mean-degree-review}
+
+Are isolated objects represented in the analysis and in the figure? Check whether adjacency is symmetric and whether an edge is counted once or twice. For an undirected graph without loops the sum of the degrees must equal twice the number of edges.

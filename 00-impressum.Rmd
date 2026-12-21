@@ -1,0 +1,46 @@
+# Impressum {#sec-00-impressum .unnumbered}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+**Spatial Image Analysis in R · Segmentation, Neighbourhoods and Spatial Variation**
+
+© `r format(Sys.Date(), "%Y")` Raban Heller.
+ORCID: [0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742).
+
+Content released under the
+[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
+(CC BY 4.0).
+
+Source code released under the
+[MIT License](https://opensource.org/licenses/MIT).
+
+Published online: <https://cttir.github.io/spatial-image-analysis-in-r/>
+
+Source repository: <https://github.com/CTTIR/spatial-image-analysis-in-r>
+
+Build date: `r Sys.Date()`.
+
+## Suggested citation {#sec-00-impressum-suggested-citation .unnumbered}
+
+> Heller, R. (`r format(Sys.Date(), "%Y")`).
+> *Spatial Image Analysis in R · Segmentation, Neighbourhoods and Spatial Variation.*
+> <https://cttir.github.io/spatial-image-analysis-in-r/>.
+
+## Disclaimer {#sec-00-impressum-disclaimer .unnumbered}
+
+This book is provided "as is" without warranty of any kind. The author
+assumes no responsibility for errors or omissions, and the content is
+not a substitute for professional statistical or clinical advice.
+
+## Contact {#sec-00-impressum-contact .unnumbered}
+
+For corrections, suggestions, or issues:
+<https://github.com/CTTIR/spatial-image-analysis-in-r/issues>
+
+## VG WORT and your privacy {#vg-wort .unnumbered}
+
+This edition contains no VG WORT counting images. For information on the website and its services, see the [privacy notice](https://cttir.github.io/website/datenschutz/).

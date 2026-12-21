@@ -1,0 +1,81 @@
+# Denominators for a positive signal {#sec-ch-04-denominators-for-a-positive-signal}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Signal intensity was recorded in five of six segmented objects. At a threshold of 0.50 three measurements were classified as positive, including one observation at the threshold. The proportion of positive objects amounted to 3/5 among the objects with an available measurement. Dividing by all six objects yielded 3/6. The latter proportion implicitly assigns the unmeasured object to the group without a positive result.
+
+The proportion among all objects lies between 3/6 and 4/6 if the missing observation can assume either classification. These bounds describe uncertainty regarding the single unmeasured object. They do not refer to sampling variability between images. Both issues may arise in the same comparison.
+
+Examine the positions of objects with missing measurements. If the proportion without a measurement increases towards the border, differences in the proportion classified as positive between the centre and the border may be attributable in part to the selection of measurable objects.
+
+## Calculation in R {#sec-ch-04-denominators-for-a-positive-signal-calculation}
+
+```r
+signal <- c(.2,.48,.5,.68,.8,NA)
+threshold <- c(.40,.48,.50,.51,.70)
+n <- vapply(threshold,function(t) sum(signal>=t,na.rm=TRUE),integer(1))
+out <- data.frame(Cut=threshold, Positive=n, Observed=n/5,
+                  Lower=n/6, Upper=(n+1)/6)
+stopifnot(n[3]==3,n[4]==2)
+print(out)
+```
+
+| Cut | Positive | Observed | Lower | Upper |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.4 | 4 | 0.8 | 0.66667 | 0.83333 |
+| 0.48 | 4 | 0.8 | 0.66667 | 0.83333 |
+| 0.5 | 3 | 0.6 | 0.5 | 0.66667 |
+| 0.51 | 2 | 0.4 | 0.33333 | 0.5 |
+| 0.7 | 1 | 0.2 | 0.16667 | 0.33333 |
+
+```{=html}
+<div class="measurement" data-lab="4" data-section="B4"></div>
+```
+
+## A three-state classification {#sec-ch-04-denominators-for-a-positive-signal-comparison}
+
+With gatekeepR the original classification distinguishes an unavailable result from a value below the threshold. In the displayed table the two observed categories comprise two and three observations, respectively. Their relative frequencies use the number of available observations as denominator. The number of unavailable results must be recovered from the original classification before the overall proportion can be bounded.
+
+```{=html}
+<p class="lab-links"><a href="labs/4/calculation.R" download>Calculation in R</a> · <a href="labs/4/example.R" download>Complete R script</a> · <a href="labs/4/observations.csv" download>Data</a> · <a href="labs/4/comparison.csv" download>Results</a> · <a href="labs/4/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(gatekeepR)
+set.seed(2026)
+x <- matrix(c(-1, 0, 1, 2, 3, NA), 6, 1, dimnames = list(letters[1:6], "signal"))
+result <- gk_fixed_threshold_calls(x, c(signal = 1), c(signal = TRUE))
+
+# Keep a numeric extract of the result for the comparison.
+field <- ifelse(result == "UNAVAILABLE", NA, result == "HIGH")
+v <- as.numeric(field)
+dat <- data.frame(Index = seq_along(v), Value = v)
+dat <- dplyr::filter(dat, is.finite(Value))
+tab <- data.frame(State = 0:1, Count = as.vector(table(factor(dat$Value, levels = 0:1))))
+tab$Share <- tab$Count / sum(tab$Count)
+stopifnot(abs(tab$Share[2] - mean(dat$Value)) < 1e-8)
+print(tab, row.names = FALSE)
+```
+
+| State | Count | Share |
+| --- | ---: | ---: |
+| 0 | 2 | 0.4 |
+| 1 | 3 | 0.6 |
+
+![A three-state classification. The rows correspond to the preceding comparison table.](images/4.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/4/example.R) includes the data preparation and plotting commands. See also [Apply fixed score thresholds without raw-support assessment · gatekeepR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-fixed-threshold-calls.html).
+
+## Exercise {#sec-ch-04-denominators-for-a-positive-signal-exercise}
+
+**Does the equality convention affect the bounds?**
+
+With a strict inequality at 0.50 only the values 0.68 and 0.80 are classified as positive. Of the five measurable objects two now meet the criterion, corresponding to 40%. Among all six objects the proportion lies between 2/6 and 3/6. The difference from the original calculation is attributable to a single observation at the threshold. Tabulate such observations before rounding the intensity values.
+
+## For reviewers {#sec-ch-04-denominators-for-a-positive-signal-review}
+
+State whether a value at the threshold was considered positive. How were the threshold and the denominator selected? Check the number of unavailable observations in each image prior to pooling. Replacing an unavailable measurement by zero would remove the distinction between an absent signal and a missing measurement.

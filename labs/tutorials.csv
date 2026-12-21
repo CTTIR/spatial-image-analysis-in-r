@@ -1,0 +1,279 @@
+Package,Title,URL,Simulation
+bloodspottR,Calibrate the area beneath a spot count,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-measure-burden.html,0
+bloodspottR,Compare event counts at equal occupied area,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-measure-event-burden.html,0
+bloodspottR,Compare measurements after subtracting a local background (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-analyze.html,1
+bloodspottR,Count distinct events across disjoint fields,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-aggregate-event-burden.html,0
+bloodspottR,Pool measured areas across collection strata,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-summarize.html,0
+bloodspottR,Pool spot densities over unequal image tiles,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-aggregate-burden.html,0
+bloodspottR,Reconcile physical coordinates with unequal pixel dimensions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-as-cellspec.html,0
+bloodspottR,Relative optical density on a controlled RGB ramp,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-color-features.html,0
+bloodspottR,Reopen a project without resetting its contents,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-project.html,0
+bloodspottR,Separate a profile diameter from its bounding box,https://cttir.github.io/tutorials/tutorials/spatial-imaging/bloodspottr-bs-profile-extent.html,0
+cellreportR,Check the balance of groups across batches,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-design.html,0
+cellreportR,Control references in two measurement batches,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-batch-reference.html,0
+cellreportR,Distinguish repeated files from separately labelled runs,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-merge-rules.html,0
+cellreportR,Exact boundaries in a three-way classification,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-classify-result.html,0
+cellreportR,Find accidental matches in sample labels,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-marker-rules.html,0
+cellreportR,Looking at control groups with uneven support,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-plot-specificity.html,0
+cellreportR,Preserving local well identifiers when combining studies,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-merge-experiments.html,0
+cellreportR,Read a logistic slope on the probability scale,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-logistic.html,0
+cellreportR,Read cumulative and stepwise removal in a quality table,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-table-qc.html,0
+cellreportR,Reading an effect-size forest alongside raw variation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-plot-effect-sizes.html,0
+cellreportR,Reading position patterns on a plate map,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-plot-plate.html,0
+cellreportR,Reconcile filter counts over a range of cutoffs,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-qc-summary.html,0
+cellreportR,Recover experimental keys from a folder hierarchy,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-parse-paths.html,0
+cellreportR,Recovering fold change from a logarithmic plot,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-plot-foldchange.html,0
+cellreportR,Trace how exclusion changes a group comparison,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellreportr-cr-qc-gate-impact.html,0
+cellspecR,A small synthetic cellspec object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-example.html,0
+cellspecR,Combine cellspec objects from different images,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-bind.html,0
+cellspecR,Count observations retained by a signal floor,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-signal-policy.html,0
+cellspecR,Create a cellspec object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-new.html,0
+cellspecR,Detect collisions when standardising measurement names,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-marker-map.html,0
+cellspecR,Identify the cells in a cellspec object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-cells.html,0
+cellspecR,Inspect the channels in a cellspec object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-channels.html,0
+cellspecR,Inspect the measurement table of a cellspec object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-measurements.html,0
+cellspecR,Keeping isolated vertices in an adjacency graph,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-adjacency.html,0
+cellspecR,Measure the effect of missing coordinates on validation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-validate.html,0
+cellspecR,Merge tiled cellspec objects using centroid ownership,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-merge-tiles.html,0
+cellspecR,Moving a signal matrix into SpatialExperiment,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-as-spe.html,0
+cellspecR,Read a canonical cellspec directory,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-read-cellspec.html,0
+cellspecR,Select one signal per cell and marker,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-signal-matrix.html,0
+cellspecR,Selecting features through a measurement dictionary,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-features.html,0
+cellspecR,Summarise the signal support of features per image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-feature-support.html,0
+cellspecR,Testing a round trip through a spatial container,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-from-spe.html,0
+cellspecR,Write a cellspec directory,https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-write.html,0
+gatekeepR,Apply a fitted residual model to held-out observations,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-apply-residual-model.html,0
+gatekeepR,Apply fixed cutoffs with explicit raw-support availability,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-fixed-signal-calls.html,0
+gatekeepR,Apply fixed score thresholds without raw-support assessment,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-fixed-threshold-calls.html,0
+gatekeepR,Attach explicit summary settings to signal columns,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-signal-policy.html,0
+gatekeepR,Audit a Boolean rule with a complete truth table,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-rule.html,0
+gatekeepR,Build a cell table in the cellspec 1.0 format,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-cellspec.html,0
+gatekeepR,Build a compatibility matrix for threshold methods,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-threshold-methods.html,0
+gatekeepR,Call state markers within configured parent sets,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-state-calls.html,0
+gatekeepR,Callability of markers per image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-callability.html,0
+gatekeepR,Classify cells with the configured ordered hierarchy,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-classify.html,0
+gatekeepR,Compute a reproducible marker embedding and density populations,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-embed.html,0
+gatekeepR,Conserving counts when a class is refined,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-refinement.html,0
+gatekeepR,Correct prepared marker scores,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-correct.html,0
+gatekeepR,Create an editable review state,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-review.html,0
+gatekeepR,Estimate per-image marker thresholds,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-thresholds.html,0
+gatekeepR,Explore minimum support and missingness together,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-min-support.html,0
+gatekeepR,Find epithelial structures for review,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-structures.html,0
+gatekeepR,Fit a residual model on a reference set,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-fit-residual-model.html,0
+gatekeepR,Keep unknown measurements distinct from negative calls,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-fixed-state-diagnostics.html,0
+gatekeepR,Make a compact overview,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-overview.html,0
+gatekeepR,Plot a threshold density and its evidence pools,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-density.html,0
+gatekeepR,Plot an embedding coloured by population or classification,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-embedding.html,0
+gatekeepR,Plot cell centroids on an image map,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-map.html,0
+gatekeepR,Plot marker means by classified cell type,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-dotplot.html,0
+gatekeepR,Plot state calls for one image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-states.html,0
+gatekeepR,Plot thresholds for one image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-thresholds.html,0
+gatekeepR,Prepare marker signals for gating,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-prepare.html,0
+gatekeepR,Recording a flag independently of class membership,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-flag.html,0
+gatekeepR,Return the four review ledgers,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-ledgers.html,0
+gatekeepR,The first matching rule in a hierarchy,https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-hierarchy.html,0
+mssrscopR,Budget memory for magnified image grids,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-estimate-resources.html,0
+mssrscopR,Check the area retained by a relative mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-mask.html,0
+mssrscopR,Check which image results a repeated batch reuses,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-batch.html,0
+mssrscopR,Checking the order of a blinking image stack,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-stack.html,0
+mssrscopR,Replay a numerical image transform from its recorded settings,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-settings.html,0
+mssrscopR,Single-frame Mean-Shift Super-Resolution,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr.html,0
+mssrscopR,Spatial maps of temporal variability,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-temporal.html,0
+mssrscopR,The first pixel centre after magnification,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-coords.html,0
+mssrscopR,Validate a complete result record,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-validate-result.html,0
+phenoloom,Reading the dependency map of a spatial analysis suite,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoloom-imports.html,0
+phenoscapR,Alteration Classes for an Alteration Matrix,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-alterationmatrixdata.html,0
+phenoscapR,Annotating values beyond a heatmap colour limit,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotannotatedheatmap.html,0
+phenoscapR,Apply Supplied Group Thresholds to Observations,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-applygroupedthresholds.html,0
+phenoscapR,Assemble Registered Paired Summaries,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-assemblepairedsummaries.html,0
+phenoscapR,Assign Physical Cell Coordinates to Fixed Square Grids,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-assignfixedgrid.html,0
+phenoscapR,Bootstrap Percentile Interval of a Median,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-bootstrapmedianinterval.html,0
+phenoscapR,Build a quantile ribbon from repeated traces,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotquantilecurves.html,0
+phenoscapR,Cell Density (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-celldensity.html,0
+phenoscapR,Changing the denominator of a cross-tabulation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatacrossshares.html,0
+phenoscapR,Checking a triangulation one edge at a time,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-buildexactdelaunayedges.html,0
+phenoscapR,Checking class coverage in a coloured territory map,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotterritories.html,0
+phenoscapR,Checking nearest partners with a second search engine,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-nearestpartnerpairs.html,0
+phenoscapR,Checking neighbourhoods in a t-SNE layout,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-runtsne.html,0
+phenoscapR,Choosing a baseline for relative values,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatarelative.html,0
+phenoscapR,Combining effect and probability filters in a volcano plot,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotvolcano.html,0
+phenoscapR,Compare a projection with distances in the original feature space,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-embeddingplot.html,0
+phenoscapR,Compare a Recomputed Table with a Reference Table by Key,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-comparetables.html,0
+phenoscapR,Compare nominal and adjusted discovery counts,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatacontrastsummary.html,0
+phenoscapR,Compare Table Columns or Arrays with Arrays of a NumPy Archive,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-comparearrays.html,0
+phenoscapR,Comparing class abundance across independent samples,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-differentialabundance.html,0
+phenoscapR,Comparing distributions on offset ridgelines,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-ridgeplot.html,0
+phenoscapR,Compute Cell Density,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-cell-density.html,0
+phenoscapR,Compute Nearest Neighbour Distances,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-nearest-neighbours.html,0
+phenoscapR,Contrast Explicit Groups Within Finite-Metric Overlap Strata,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-contrastgroupedoverlap.html,0
+phenoscapR,Count Neighbour Types over a Delaunay Graph with an Edge-Length Cut,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-neighbourtypecounts.html,0
+phenoscapR,Count of Units in the Direction of an Estimate,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatadirection.html,0
+phenoscapR,Count what a fixed plotting window leaves outside,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotembedding.html,0
+phenoscapR,Counting cross-group edges with an empty frame,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-countdisjointedges.html,0
+phenoscapR,Counting individuals behind repeated rows,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatacount.html,0
+phenoscapR,Counting overlapping sets inside a radius,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-countradiussets.html,0
+phenoscapR,Create a SpatialCellData Object from Existing Data,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-createspatialobject.html,0
+phenoscapR,Cross Nearest Neighbour Distance,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-crossnndistance.html,0
+phenoscapR,Cross-check group means before drawing a figure,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatasummarise.html,0
+phenoscapR,Decode the leading features behind a group label,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-annotateclusters.html,0
+phenoscapR,Differences Between Groups as Segments,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotgroupdifferences.html,0
+phenoscapR,Distance to the Nearest Cell of Given Labels,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-nearestlabeldistance.html,0
+phenoscapR,Edge correction for Ripley’s K in a finite window,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-ripleysk.html,0
+phenoscapR,Expression-Based Cell Clustering,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-expressionclusters.html,0
+phenoscapR,Field centre and point centroid,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-fieldcentre.html,0
+phenoscapR,Filling gaps against an explicit registry,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-completeregisteredvalues.html,0
+phenoscapR,Find Nearest Neighbours (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-findneighbours.html,0
+phenoscapR,Fixing the direction of a paired contrast,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-paireddifferences.html,0
+phenoscapR,Gamma and overlap in a two-channel image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-compositefields.html,0
+phenoscapR,How a distance threshold connects a point cloud,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatialnetworkplot.html,0
+phenoscapR,How a territory cap changes polygon complexity,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-territorytiles.html,0
+phenoscapR,How tied shares determine category order,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatadominant.html,0
+phenoscapR,Joining spatial positions with a two-part key,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-cellpositionsfor.html,0
+phenoscapR,Keep empty combinations visible in a categorical matrix,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotalterationmatrix.html,0
+phenoscapR,Layered Point Data for an Embedding,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-embeddinglayers.html,0
+phenoscapR,Leaving out one pair in an exact signed test,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-exactpairedtests.html,0
+phenoscapR,Locate disagreements between two result tables,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-summarizecomparisons.html,0
+phenoscapR,Map spatial CSV columns to coordinates and features,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-readspatial.html,0
+phenoscapR,Measure neighbourhood retention in a two-dimensional view,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-runsong.html,0
+phenoscapR,Moran's I Spatial Autocorrelation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-moransi.html,0
+phenoscapR,Moving the origin of a density grid,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-densestgridwindow.html,0
+phenoscapR,Nearest-Target Distances Summarised per Cell Set,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-summarizenearestdistances.html,0
+phenoscapR,Neighbourhood composition across a spatial boundary,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-cellularneighbourhoods.html,0
+phenoscapR,Neighbourhood Enrichment Analysis,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-neighbourhoodenrichment.html,0
+phenoscapR,Neighbourhood size and the balance of spatial domains,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatialdomains.html,0
+phenoscapR,Normalise Marker Intensities (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-normalisedata.html,0
+phenoscapR,Normalise Marker Intensities,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-normalise-markers.html,0
+phenoscapR,Pair Correlation Function,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-paircorrelation.html,0
+phenoscapR,Permuting group labels on a fixed point field,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-interaction-matrix.html,0
+phenoscapR,Phenotype Cells by Marker Thresholds,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-phenotype-cells.html,0
+phenoscapR,Phenotype Summary (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-phenotypesummary.html,0
+phenoscapR,Place group labels with coordinate medians,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-clusterlabelpositions.html,0
+phenoscapR,Plot Cell Density,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-densityplot.html,0
+phenoscapR,Principal Component Analysis,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-runpca.html,0
+phenoscapR,Project Spatial Tables Without Changing Column Metadata,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-projectspatialtable.html,0
+phenoscapR,Pruning a Delaunay graph by edge length,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-delaunaynetwork.html,0
+phenoscapR,Quadrat Analysis,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-quadratanalysis.html,0
+phenoscapR,Quality Control Filter (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-qcfilter.html,0
+phenoscapR,Quality Control Filter,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-qc-filter.html,0
+phenoscapR,Quantify what a cropped embedding hides,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-embeddinglimits.html,0
+phenoscapR,Quantile Summaries of Plot Data,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdataquantiles.html,0
+phenoscapR,Rank associations inside groups with ties and missing pairs,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-correlategroupedranks.html,0
+phenoscapR,Ranking points inside an expanding square,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-fieldcellsranked.html,0
+phenoscapR,Ratios Between Columns,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdataratio.html,0
+phenoscapR,Ratios Between Two Levels of a Key Column,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatapairratio.html,0
+phenoscapR,Reading a violin against its underlying sample,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-violinplot.html,0
+phenoscapR,Reading changes across ordered bands,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotbandprofiles.html,0
+phenoscapR,Reading observed and expected neighbour pairs,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-interactionmatrix.html,0
+phenoscapR,Reading ratios on an interaction heatmap,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-interactionplot.html,0
+phenoscapR,Reconstruct a rank contrast from pairwise differences,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-contrastgroupedranks.html,0
+phenoscapR,Removing one column from a composite ranking,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatarankrows.html,0
+phenoscapR,Schematic Shapes from a Specification,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-schematicshapes.html,0
+phenoscapR,Scree Plot of PCA Variance,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-screeplot.html,0
+phenoscapR,Searching for a dense subwindow at several step sizes,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-bestsubwindow.html,0
+phenoscapR,Show interval width and individual observations together,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotintervalforest.html,0
+phenoscapR,Spatial Cell Clustering,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatial-clusters.html,0
+phenoscapR,Spatial Clusters (SpatialCellData),https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatialclusters.html,0
+phenoscapR,Summarise Phenotype Proportions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-summarise-phenotypes.html,0
+phenoscapR,Test how a density outline moves with grid resolution,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdensityoutlines.html,0
+phenoscapR,Test which distances a stored embedding preserves,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-embeddings.html,0
+phenoscapR,Testing local fidelity of a spatial UMAP view,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-runumap.html,0
+phenoscapR,Thresholds and apparent overlap in two colour channels,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotfluorescencefield.html,0
+phenoscapR,Track the span of a density contour across resolutions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-densitylevelcontour.html,0
+phenoscapR,Track unknown indicators within spatial bins,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-summarizefixedgrid.html,0
+phenoscapR,Variance Explained by Principal Components,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-varianceexplained.html,0
+phenoscapR,Verify point coordinates after a change of plotting interface,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-dimplot.html,0
+phenoscapR,Verify that reshaping preserves paired measurements,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatalonger.html,0
+phenoscapR,Verify the proportions in a stacked composition chart,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-compositionplot.html,0
+phenoscapR,Weighting a dot matrix by its size variable,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdotmatrix.html,0
+phenoscapR,Weighting an average when group sizes vary,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-summarizegroupedvalues.html,0
+phenoscapR,When reported shares exceed one hundred percent,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-plotdatashares.html,0
+phenoscapR,Workspace planning for exact triangulation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-planexactdelaunayworkspace.html,0
+qviewparsR,Reconcile row counts in a plate template,https://cttir.github.io/tutorials/tutorials/spatial-imaging/qviewparsr-read-qview-template.html,0
+qviewparsR,Translate between zero-based and one-based plate positions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/qviewparsr-well-label.html,0
+segmantR,A labelled mask in square micrometres,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-stats.html,0
+segmantR,A polygon area check for pixel labels,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-mask-to-polygons.html,0
+segmantR,Apply a cell canvas correction,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-canvas-correct.html,0
+segmantR,Apply manual corrections to a segmentation mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-apply-corrections.html,0
+segmantR,Approximate a circular boundary with radial samples (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-stardist.html,1
+segmantR,Area of rectangular regions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-area.html,0
+segmantR,Audit the fields of a model description without fitting a model,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-model-card.html,0
+segmantR,Bar chart of evaluation metrics,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-plot-metrics.html,0
+segmantR,Budget image patches across annotation rounds,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-active-learning-loop.html,0
+segmantR,Catching a self-intersection before automatic repair,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-check-geometry.html,0
+segmantR,"Centroid, vertex mean and bounding box centre",https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-centroid.html,0
+segmantR,Check a model metadata round trip with dummy files,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-package-model.html,0
+segmantR,Check connected object proposals at frame borders,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-instance-proposals.html,0
+segmantR,Check layers against a shared image frame,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-project.html,0
+segmantR,Check that an edit removes only the requested region,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-remove-roi.html,0
+segmantR,Choosing black and white levels from reference groups,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-display-levels.html,0
+segmantR,Clean up a label mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-cleanup-labels.html,0
+segmantR,Combining masks without double counting,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-union.html,0
+segmantR,Compare adjacent masks on their shared support,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-temporal-consistency.html,0
+segmantR,Compare coverage after removing an overlapping layer,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-remove-layer.html,0
+segmantR,Compare pooled and typical region sizes,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-rois.html,0
+segmantR,Compare training budgets in updates and examples (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-train-stardist.html,1
+segmantR,Compare two sets of object masks by instance (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-predict-model.html,1
+segmantR,Comparing pixel quantiles before and after preprocessing,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-preprocess.html,0
+segmantR,Convergence of an ellipse drawn with straight segments,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-ellipse.html,0
+segmantR,Create a new sg_mask object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-new-sg-mask.html,0
+segmantR,Declare the coordinate frame for histology ROIs,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-frame.html,0
+segmantR,Detect conflicting revisions of a label mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-mask-revision.html,0
+segmantR,Detect duplicated regions using an overlap matrix,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-rois-overlap.html,0
+segmantR,Detect which file changes alter a model manifest,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-stardist-manifest.html,0
+segmantR,Display range of fluorescence values,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-display-range.html,0
+segmantR,Distance of rectangular regions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-distance.html,0
+segmantR,Distinguish a hidden annotation layer from an empty one,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-layers.html,0
+segmantR,Drawing a disagreement mask from two outlines,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-symdiff.html,0
+segmantR,Evaluate segmentation quality,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-evaluate-segmentation.html,0
+segmantR,Extract per-cell features from an image and mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-extract-features.html,0
+segmantR,Filter cells by morphological criteria,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-filter-cells.html,0
+segmantR,Find small objects that vanish in a mask preview,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-preview.html,0
+segmantR,Flipping vertical coordinates without losing a row,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-flip-y.html,0
+segmantR,Follow a polygon through a multiscale annotation frame,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-transform.html,0
+segmantR,Grid snapping and jumps in measured area,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-snap.html,0
+segmantR,Image dimensions at a pyramid level,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-dims.html,0
+segmantR,Import interchange data,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-import-interchange.html,0
+segmantR,Import QuPath results into segmantR,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-import-qupath.html,0
+segmantR,Intersect of rectangular regions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-intersect.html,0
+segmantR,Intersect two labelled grids while retaining source values,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-derive.html,0
+segmantR,List registered segmentation protocols,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-protocol-list.html,0
+segmantR,List the channels of a multi-page microscopy TIFF,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-image-channels.html,0
+segmantR,Load a bundled example mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-example-mask.html,0
+segmantR,Marker-controlled watershed segmentation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-watershed.html,0
+segmantR,Match inner and outer labels before measuring fractions (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-mesmer.html,1
+segmantR,Match region names to the pixels in an exported mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-legend.html,0
+segmantR,Measuring area lost at an image boundary,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-clamp.html,0
+segmantR,Measuring the area of a circular buffer,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-buffer.html,0
+segmantR,Overlaps of rectangular regions,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-overlaps.html,0
+segmantR,Overlay cell boundaries on an image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-plot-overlay.html,0
+segmantR,Prepare training data tiles,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-prepare-training-data.html,0
+segmantR,Preserve frame and channel identity in a spectral image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-from-hsi-block.html,0
+segmantR,Preserving physical area across pyramid levels,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-rescale.html,0
+segmantR,Read a rectangular pixel window of one channel,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-read-window.html,0
+segmantR,Read a square multichannel field around a point,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-read-field.html,0
+segmantR,Read an image file,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-read-image.html,0
+segmantR,Read and validate an ENVI header without reading pixel data,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-envi-info.html,0
+segmantR,"Read many square fields, for example cell galleries",https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-read-fields.html,0
+segmantR,Reconcile object labels with measured pixel counts,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-mask-legend.html,0
+segmantR,Record a review of a proposed mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-review-mask.html,0
+segmantR,Repair rectangles that cross the image boundary,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-fix-geometry.html,0
+segmantR,Review the change in area before replacing a stored mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-replace-mask.html,0
+segmantR,ROI bounding box,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-bbox.html,0
+segmantR,Run a declarative segmentation protocol,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-protocol-run.html,0
+segmantR,Scatter plot of cell features,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-plot-features.html,0
+segmantR,Sensitivity of containment to a boundary tolerance,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-check-containment.html,0
+segmantR,Separate summed annotation area from unique coverage,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-summary.html,0
+segmantR,Separate synthetic colour components with a known basis,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-stain-deconvolve.html,0
+segmantR,Simplification and the survival of small lobes,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-simplify.html,0
+segmantR,Slide-wide display ranges from sampled image blocks,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-slide-display-ranges.html,0
+segmantR,Split annotated training patches by original image (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-train-cellpose.html,1
+segmantR,Stage a mask for a separate review,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-stage-mask.html,0
+segmantR,Subpixel motion and rasterisation of rectangles,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask.html,0
+segmantR,Subtracting a moving region from a fixed mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-difference.html,0
+segmantR,Test how a size filter changes object counts (simulation),https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-cellpose.html,1
+segmantR,Test whether points fall inside an ROI,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-contains.html,0
+segmantR,The area of a rounded border around a square,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-ring.html,0
+segmantR,The boundary fraction of a small object,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-boundary.html,0
+segmantR,Threshold-based cell segmentation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-threshold.html,0
+segmantR,Trace the coverage contributed by each additional layer,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-stack.html,0
+segmantR,What an affine stretch does to an annotation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-from-sf.html,0

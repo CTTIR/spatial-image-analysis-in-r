@@ -1,0 +1,99 @@
+# Comparing independent images {#sec-ch-06-comparing-independent-images}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The mean number of neighbours was calculated in four independently sampled images. Two images were available for each group. In the first group the smaller image contained ten objects with a mean degree of two. In the larger image 90 objects had a mean degree of six. A randomly selected object from the pooled sample was thus expected to have 5.6 neighbours. Upon assigning equal weight to the two images the mean was four.
+
+In the second group both means amounted to five. Accordingly, the sign of the difference between groups depended on the unit to which equal weight was assigned. This discrepancy can occur even if all objects are identified without error and the same distance criterion is used throughout.
+
+For a comparison between individuals contributing several fields, retain the identifiers of the individual and of the field. A resampling procedure should reproduce the sampling of individuals. The four images in this example illustrate the difference between the two estimates. They provide little information regarding the precision of either group mean.
+
+## Calculation in R {#sec-ch-06-comparing-independent-images-calculation}
+
+```r
+g <- c(1,1,2,2)
+n <- c(10,90,40,40)
+m <- c(2,6,5,5)
+out <- data.frame(Group=1:2, Image=as.numeric(tapply(m,g,mean)),
+  Object=as.numeric(tapply(m*n,g,sum)/tapply(n,g,sum)))
+stopifnot(diff(out$Image)>0,diff(out$Object)<0)
+print(out)
+```
+
+| Group | Image | Object |
+| ---: | ---: | ---: |
+| 1 | 4 | 5.6 |
+| 2 | 5 | 5 |
+
+```{=html}
+<div class="measurement" data-lab="6" data-section="B6"></div>
+```
+
+## Sensitivity to the radius {#sec-ch-06-comparing-independent-images-comparison}
+
+A single field was examined with phenoscapR at 13 radii. At the smallest radius the graph contained nine edges and 36 isolated objects. At the largest radius 381 edges were present and all objects belonged to one component. The positions of the objects were retained throughout. These 13 assessments are repeated calculations on the same field.
+
+```{=html}
+<p class="lab-links"><a href="labs/6/calculation.R" download>Calculation in R</a> · <a href="labs/6/example.R" download>Complete R script</a> · <a href="labs/6/observations.csv" download>Data</a> · <a href="labs/6/comparison.csv" download>Results</a> · <a href="labs/6/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(phenoscapR)
+set.seed(2026)
+dat <- data.frame(cell_id=1:50,sample_id="one",phenotype=rep(c("A","B"),25),
+                  x=runif(50),y=runif(50))
+counts <- matrix(rnorm(100),nrow=50,dimnames=list(NULL,c("m1","m2")))
+obj <- CreateSpatialObject(counts,dat[c("x","y")],dat[1:3])
+d <- as.matrix(dist(dat[c("x","y")]))
+edges <- function(r) {
+  ix <- which(d<r & upper.tri(d),arr.ind=TRUE)
+  data.frame(from=ix[,1],to=ix[,2])
+}
+tab <- purrr::map_dfr(seq(.05,.35,.025),function(r){
+  e <- edges(r)
+  graph <- igraph::graph_from_data_frame(e,directed=FALSE,vertices=data.frame(name=1:50))
+  data.frame(Radius=r,Edges=nrow(e),Isolates=sum(igraph::degree(graph)==0),
+             Components=igraph::components(graph)$no)
+})
+fig <- SpatialNetworkPlot(obj,edges(.18),dark_theme=FALSE,y_down=FALSE)
+ggplot2::ggsave("detail.png", fig, width = 8, height = 4.8, dpi = 130, bg = "white")
+print(tab, row.names = FALSE)
+```
+
+| Radius | Edges | Isolates | Components |
+| --- | ---: | ---: | ---: |
+| 0.05 | 9 | 36 | 42 |
+| 0.075 | 19 | 23 | 33 |
+| 0.1 | 36 | 9 | 19 |
+| 0.125 | 55 | 3 | 13 |
+| 0.15 | 76 | 2 | 6 |
+| 0.175 | 105 | 1 | 2 |
+| 0.2 | 132 | 1 | 2 |
+| 0.225 | 167 | 1 | 2 |
+| 0.25 | 202 | 1 | 2 |
+| 0.275 | 239 | 0 | 1 |
+| 0.3 | 276 | 0 | 1 |
+| 0.325 | 318 | 0 | 1 |
+| 0.35 | 381 | 0 | 1 |
+
+![Sensitivity to the radius. The rows correspond to the preceding comparison table.](images/6.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/6/example.R) includes the data preparation and plotting commands. See also [How a distance threshold connects a point cloud · phenoscapR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatialnetworkplot.html).
+
+## Exercise {#sec-ch-06-comparing-independent-images-exercise}
+
+**What would be observed with equal numbers of objects?**
+
+Set the first two counts to 50 each without altering their means. Both estimates for the first group now amount to four. Restoring the unequal numbers and interchanging the means in the first two images yields an object-weighted mean of 2.4 whilst the image-weighted mean remains four. The discrepancy depends on the association of the number of objects with the outcome in each image.
+
+## For reviewers {#sec-ch-06-comparing-independent-images-review}
+
+Which radius was selected prior to comparison and in which units was it expressed? Examine the results over a plausible range of radii. The number of observations available for inference should follow the number of independently sampled units, irrespective of how many distance criteria were examined.
+
+## Final comparison {#sec-ch-06-comparing-independent-images-final}
+
+Prepare a figure with a common field of view at two distances. Retain the same vertex table and a separate edge table for each distance. Compare the mean degree within each field with the estimate obtained after pooling all objects. Explain any change in the direction of the group difference.

@@ -1,0 +1,13 @@
+# About the author {#sec-00-about-the-author .unnumbered}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+**Raban Heller** is a biomedical researcher and applied statistician.
+
+- ORCID · [0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742)
+- [Research and teaching](https://r-heller.github.io/website/)
+- [CTTIR books](https://cttir.github.io/website/books/)

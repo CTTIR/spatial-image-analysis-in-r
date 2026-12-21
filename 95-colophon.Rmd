@@ -1,0 +1,11 @@
+# Colophon {#sec-colophon .unnumbered}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Spatial Image Analysis in R was prepared with R, knitr, rmarkdown and bookdown. The HTML, PDF and EPUB editions share the same chapter sources. For the reference calculation, table and accompanying script see the [laboratory files](https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs). The [tutorials](https://github.com/CTTIR/tutorials/tree/db9f9efe104f41110bd4569352d32d26d3992967) identify the source version used in this edition.
+
+[Download BibTeX](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/citation.bib) · [Download RIS](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/citation.ris)

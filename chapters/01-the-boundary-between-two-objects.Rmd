@@ -1,0 +1,132 @@
+# The boundary between two objects {#sec-ch-01-the-boundary-between-two-objects}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The number of objects in a section was to be determined from an intensity image. Along a horizontal line through two adjacent objects the intensity decreased from eight to four and subsequently increased to nine. With a lower limit of four the two maxima belonged to the same connected region. Increasing the limit to five separated the two maxima whilst excluding only one additional pixel.
+
+The example illustrates the distinction between the area occupied by an object and the number of objects. A change affecting a small proportion of the area may have a substantial effect on the count. The direction of this effect depends on whether the excluded pixels were situated at the margin or at a narrow connection between two regions.
+
+The line profile provides a simple reference for a segmentation of the entire image. Indicate the position of the profile in the image. An alternative path around the lower intensity pixel may connect the regions in two dimensions. A decision based on the line alone would then be insufficient.
+
+## Calculation in R {#sec-ch-01-the-boundary-between-two-objects-calculation}
+
+```r
+x <- c(0,1,6,8,7,4,7,9,6,2,0)
+cut <- 2:8
+count <- function(z) sum(diff(c(FALSE,x >= z)) == 1)
+out <- data.frame(Level = cut,
+  Pixels = vapply(cut,function(z) sum(x >= z),integer(1)),
+  Objects = vapply(cut,count,integer(1)))
+stopifnot(count(4) == 1, count(5) == 2)
+print(out)
+```
+
+| Level | Pixels | Objects |
+| ---: | ---: | ---: |
+| 2 | 8 | 1 |
+| 3 | 7 | 1 |
+| 4 | 7 | 1 |
+| 5 | 6 | 2 |
+| 6 | 6 | 2 |
+| 7 | 4 | 2 |
+| 8 | 2 | 2 |
+
+```{=html}
+<div class="measurement" data-lab="1" data-section="B1"></div>
+```
+
+## Labels in the segmented image {#sec-ch-01-the-boundary-between-two-objects-comparison}
+
+The segmentation returned by segmantR is examined column by column. The entries are integer labels assigned to individual regions. The largest label in a column may change if the regions are numbered in the opposite order. The number of occupied pixels, in contrast, is invariant to a permutation of positive labels. Use this property to check a proposed summary of a labelled image.
+
+```{=html}
+<p class="lab-links"><a href="labs/1/calculation.R" download>Calculation in R</a> · <a href="labs/1/example.R" download>Complete R script</a> · <a href="labs/1/observations.csv" download>Data</a> · <a href="labs/1/comparison.csv" download>Results</a> · <a href="labs/1/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(segmantR)
+set.seed(2026)
+set.seed(42)
+pixels <- matrix(runif(400), nrow = 20, ncol = 20)
+img <- new_sg_image(pixels)
+result <- sg_segment_watershed(img, seed_method = "distance", h = 0.3)
+
+# Keep a numeric extract of the result for the comparison.
+field <- result$labels
+dims <- dim(field)
+last <- dims[length(dims)]
+z <- matrix(as.numeric(field), ncol = last)
+pick <- unique(round(seq(1, last, length.out = min(12, last))))
+z <- z[, pick, drop = FALSE]
+z[!is.finite(z)] <- NA_real_
+good <- colSums(!is.na(z)) > 0
+z <- z[, good, drop = FALSE]
+pick <- pick[good]
+dat <- data.frame(Index = rep(seq_len(nrow(z)), length(pick)),
+                  Plane = rep(pick, each = nrow(z)), Value = as.vector(z))
+tab <- data.frame(Plane = pick, Count = colSums(!is.na(z)),
+                  Mean = matrixStats::colMeans2(z, na.rm = TRUE),
+                  Median = matrixStats::colMedians(z, na.rm = TRUE),
+                  Peak = matrixStats::colMaxs(z, na.rm = TRUE))
+stopifnot(isTRUE(all.equal(tab$Mean, unname(colMeans(z, na.rm = TRUE)))))
+
+# Explore each position before reducing the data to one number per plane.
+# cap the number of row positions used in the display only
+x_count <- nrow(z)
+show_rows <- unique(round(seq(1, x_count, length.out = min(180L, x_count))))
+tiles <- dat[dat$Index %in% show_rows, ]
+tiles$Position <- match(tiles$Index, show_rows)
+tiles$Band <- match(tiles$Plane, pick)
+summary_map <- ggplot2::ggplot(tiles,
+  ggplot2::aes(x = Band, y = Position, fill = Value)) +
+  ggplot2::geom_raster() + ggplot2::scale_y_reverse() +
+  ggplot2::scale_x_continuous(breaks = seq_along(pick), labels = pick) +
+  ggplot2::scale_fill_viridis_c(na.value = "#CBD3DD") +
+  ggplot2::labs(x = "Selected index", y = "Displayed row") +
+  ggplot2::theme_minimal()
+print(summary_map)
+# Check coverage and centre each plane independently.
+residual <- sweep(z, 2, tab$Median, FUN = "-")
+spread <- matrixStats::colMads(z, na.rm = TRUE, constant = 1)
+print(data.frame(Plane = pick, Missing = x_count - tab$Count,
+                 MedianAbsoluteDeviation = spread))
+stopifnot(max(abs(matrixStats::colMedians(residual, na.rm = TRUE))) <
+          1e-8 * max(1, abs(tab$Peak)))
+if (interactive() && requireNamespace("plotly", quietly = TRUE)) {
+  print(plotly::ggplotly(summary_map))
+}
+print(tab, row.names = FALSE)
+```
+
+| Plane | Count | Mean | Median | Peak |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 20 | 7.5 | 2 | 30 |
+| 3 | 20 | 9.45 | 2 | 30 |
+| 4 | 20 | 10.05 | 9 | 23 |
+| 6 | 20 | 10.75 | 16 | 23 |
+| 8 | 20 | 10.85 | 16 | 23 |
+| 10 | 20 | 12.2 | 17 | 23 |
+| 11 | 20 | 12.25 | 17 | 23 |
+| 13 | 20 | 15.35 | 15 | 23 |
+| 15 | 20 | 16.45 | 16.5 | 27 |
+| 17 | 20 | 16.35 | 14 | 28 |
+| 18 | 20 | 16.5 | 14 | 31 |
+| 20 | 20 | 16.5 | 19 | 29 |
+
+![Labels in the segmented image. The rows correspond to the preceding comparison table.](images/1.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/1/example.R) includes the data preparation and plotting commands. See also [Marker-controlled watershed segmentation · segmantR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-watershed.html).
+
+## Exercise {#sec-ch-01-the-boundary-between-two-objects-exercise}
+
+**How sensitive is the count to one additional pixel?**
+
+Change the intensity at the centre of the profile from four to five. At a threshold of five the two regions are now connected. On increasing the threshold to six, the connection is lost. For this profile the transition has been displaced by one intensity unit. Displaying the count over a range of thresholds helps to locate such a transition and to assess its relevance to a comparison between images.
+
+## For reviewers {#sec-ch-01-the-boundary-between-two-objects-review}
+
+Which feature of a region was used to separate adjacent objects? Inspect a section containing both isolated and touching objects. Verify that background is excluded from the count. The mean of the numerical identifiers in a label image has no interpretation as a measure of object size.

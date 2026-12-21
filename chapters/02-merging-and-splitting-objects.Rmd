@@ -1,0 +1,95 @@
+# Merging and splitting objects {#sec-ch-02-merging-and-splitting-objects}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Two reference objects occupied four pixels each. The same eight pixels were identified in three segmentations. In one segmentation the two objects had been merged. In a second assessment the first object had been divided into two parts. In the third assessment the original partition was retained.
+
+A comparison of the foreground alone yielded complete agreement in all three assessments. To identify the source of the discrepancy, reference labels were cross-tabulated against the assigned labels. A row with entries in more than one column identified a split reference object. A column with entries in more than one row indicated that pixels from more than one reference object had been assigned to a single object.
+
+In larger images even an overlap of one pixel can produce a further entry in this table. It is therefore useful to record both the number of affected objects and the corresponding areas. The calculation below is restricted to foreground pixels shared by the two assessments. Missed objects require a separate comparison with the background.
+
+## Calculation in R {#sec-ch-02-merging-and-splitting-objects-calculation}
+
+```r
+ref <- rep(1:2,each=4)
+labels <- list(rep(1,8),c(1,1,2,2,3,3,3,3),ref)
+compare <- function(x) {
+  m <- table(ref,x) > 0
+  c(Count = ncol(m), Split = sum(rowSums(m)>1),
+    Merged = sum(colSums(m)>1))
+}
+out <- data.frame(Reading=1:3,t(vapply(labels,compare,numeric(3))))
+stopifnot(out$Merged[1]==1,out$Split[2]==1,out$Count[3]==2)
+print(out)
+```
+
+| Reading | Count | Split | Merged |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 0 | 1 |
+| 2 | 3 | 1 | 0 |
+| 3 | 2 | 0 | 0 |
+
+```{=html}
+<div class="measurement" data-lab="2" data-section="B2"></div>
+```
+
+## A comparison of segmentation measures {#sec-ch-02-merging-and-splitting-objects-comparison}
+
+The output of the segmentation assessment contains several numerical measures. The example retains their original row positions. A centred value is obtained by subtracting the median of the retained values. This arithmetic operation can be checked independently for each row. Interpretation requires the original name and definition of each measure. A ranking of different measures does not establish a ranking of the segmentations.
+
+```{=html}
+<p class="lab-links"><a href="labs/2/calculation.R" download>Calculation in R</a> · <a href="labs/2/example.R" download>Complete R script</a> · <a href="labs/2/observations.csv" download>Data</a> · <a href="labs/2/comparison.csv" download>Results</a> · <a href="labs/2/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(segmantR)
+set.seed(2026)
+pred_labels <- matrix(0L, nrow = 20, ncol = 20)
+pred_labels[3:8, 3:8] <- 1L
+pred_labels[12:18, 12:18] <- 2L
+gt_labels <- matrix(0L, nrow = 20, ncol = 20)
+gt_labels[3:9, 3:9] <- 1L
+gt_labels[12:17, 12:17] <- 2L
+pred <- new_sg_mask(pred_labels)
+gt <- new_sg_mask(gt_labels)
+result <- sg_evaluate_segmentation(pred, gt)
+
+# Keep a numeric extract of the result for the comparison.
+field <- result$value
+v <- as.numeric(field)
+dat <- data.frame(Index = seq_along(v), Value = v)
+dat <- dplyr::filter(dat, is.finite(Value))
+tab <- data.frame(Row = dat$Index, Value = dat$Value,
+                  Deviation = dat$Value - median(dat$Value),
+                  AverageRank = rank(dat$Value, ties.method = "average"))
+stopifnot(abs(sum(tab$AverageRank) - nrow(tab) * (nrow(tab) + 1) / 2) < 1e-6)
+print(tab, row.names = FALSE)
+```
+
+| Row | Value | Deviation | AverageRank |
+| --- | ---: | ---: | ---: |
+| 1 | 0.84706 | 0.11236 | 5 |
+| 2 | 0.73469 | 0 | 3 |
+| 3 | 0.73469 | 0 | 3 |
+| 4 | 0.73469 | 0 | 3 |
+| 5 | 1 | 0.26531 | 6.5 |
+| 6 | 0 | -0.73469 | 1 |
+| 7 | 1 | 0.26531 | 6.5 |
+
+![A comparison of segmentation measures. The rows correspond to the preceding comparison table.](images/2.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/2/example.R) includes the data preparation and plotting commands. See also [Evaluate segmentation quality · segmantR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-evaluate-segmentation.html).
+
+## Exercise {#sec-ch-02-merging-and-splitting-objects-exercise}
+
+**Can an unchanged count conceal two errors?**
+
+Assign pixels one and two to one object and pixels three to eight to another. The first reference object has been split and part of it has been joined to the second object. The overall count remains two. In the contingency table one row and one column contain two positive entries. Neither the number of foreground pixels nor the number of objects identifies both errors.
+
+## For reviewers {#sec-ch-02-merging-and-splitting-objects-review}
+
+Ask for the rule used to assign a segmented object to a reference object. How many reference objects remained without a corresponding observation? In addition to the overall pixel agreement, inspect the number of objects involved in splits and mergers and their contribution to the total foreground area.

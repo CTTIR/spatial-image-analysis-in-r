@@ -1,0 +1,40 @@
+# Laboratory guide {#sec-laboratory .unnumbered}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+## The two calculations {#sec-calculations .unnumbered}
+
+Run each example in its own directory. The first calculation uses the numbers in the text. In the second, the package returns an object from which the values for the comparison are extracted. A result bearing the same name in both examples may refer to a different sample or unit. Consult the script before comparing the two tables.
+
+Each directory contains the input script, a numerical extract and the corresponding results. The extract documents the observations entering the comparison. To repeat the entire procedure, including import and transformation, start with the original script. Files written by a repeated calculation replace the files of the same name in the working directory. Use a new directory for each run.
+
+## Packages {#sec-packages .unnumbered}
+
+The reference calculations use base R. For all six additional examples, including the optional interactive figures, the following packages are used. See the [package catalogue](https://cttir.r-universe.dev/) for availability. The [laboratory directory](https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs) records the package versions used for the examples.
+
+```r
+pkgs <- c("cellspecR",
+          "dplyr",
+          "gatekeepR",
+          "ggplot2",
+          "igraph",
+          "matrixStats",
+          "phenoscapR",
+          "plotly",
+          "purrr",
+          "segmantR")
+repos <- c("https://cttir.r-universe.dev", "https://cloud.r-project.org")
+install.packages(pkgs, repos = repos)
+```
+
+## Data and interpretation {#sec-data .unnumbered}
+
+The exercises use constructed data or examples supplied with the packages. Numerical agreement within an exercise demonstrates the stated calculation under its assumptions. An estimate of performance with new observations requires an independent comparison. Record the software versions with the results using `sessionInfo()`.
+
+## Sources {#sec-sources .unnumbered}
+
+The package examples, including scripts and figures, were adapted from the [CTTIR tutorials](https://cttir.github.io/tutorials/) by R. Heller. The text is available under CC BY 4.0 and the accompanying code under the MIT licence. Each chapter links to the corresponding tutorial. For the underlying definitions see [Vertex and edge tables in igraph](https://r.igraph.org/reference/graph_from_data_frame.html).

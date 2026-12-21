@@ -1,0 +1,24 @@
+book_filename: "spatial-image-analysis-in-r"
+delete_merged_file: true
+language:
+  ui:
+    chapter_name: "Chapter "
+output_dir: "docs"
+new_session: no
+before_chapter_script: "_common.R"
+rmd_subdir: true
+rmd_files:
+  - 'index.Rmd'
+  - '00-impressum.Rmd'
+  - '00-about-the-author.Rmd'
+  - '00-laboratory.Rmd'
+  - '_part-one.Rmd'
+  - 'chapters/01-the-boundary-between-two-objects.Rmd'
+  - 'chapters/02-merging-and-splitting-objects.Rmd'
+  - 'chapters/03-keeping-track-of-the-same-object-across-tiles.Rmd'
+  - '_part-two.Rmd'
+  - 'chapters/04-denominators-for-a-positive-signal.Rmd'
+  - 'chapters/05-the-denominator-of-the-mean-degree.Rmd'
+  - 'chapters/06-comparing-independent-images.Rmd'
+  - '90-tutorials.Rmd'
+  - '95-colophon.Rmd'
