@@ -1,14 +1,16 @@
 # Spatial Image Analysis in R
 
-Segmentation, Neighbourhoods and Spatial Variation
+<p align="center">
+  <a href="https://cttir.github.io/spatial-image-analysis-in-r/"><img src="images/cover-web.png" alt="Spatial Image Analysis in R cover" width="184"></a>
+</p>
 
-<a href="https://cttir.github.io/spatial-image-analysis-in-r/"><img src="images/cover.png" align="right" width="225" alt="Spatial Image Analysis in R cover"></a>
+*Segmentation, Neighbourhoods and Spatial Variation*
+
+[Read online](https://cttir.github.io/spatial-image-analysis-in-r/) · [PDF](https://cttir.github.io/spatial-image-analysis-in-r/spatial-image-analysis-in-r.pdf) · [EPUB](https://cttir.github.io/spatial-image-analysis-in-r/spatial-image-analysis-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
 
 An image contains five objects, four of which form a connected group. How many neighbours does an object have on average? Exclusion of the isolated object has no effect on the edge list. It does, however, alter the denominator of the mean.
 
 The first part follows an object from a line of pixels to an entry in the combined table of an image. The second part examines the classification of an object, the definition of its neighbourhood and the comparison of independently sampled images. The PhenoLoom examples retain the connection between the image, the object table and the graph.
-
-[Read the book](https://cttir.github.io/spatial-image-analysis-in-r/) · [PDF](https://cttir.github.io/spatial-image-analysis-in-r/spatial-image-analysis-in-r.pdf) · [EPUB](https://cttir.github.io/spatial-image-analysis-in-r/spatial-image-analysis-in-r.epub)
 
 ## Chapters
 

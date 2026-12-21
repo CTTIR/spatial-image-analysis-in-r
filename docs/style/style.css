@@ -421,7 +421,7 @@ main .MJXc-display, main .MathJax_Display, main mjx-container[display="true"] { 
 .measurement svg text {font:14px Inter,sans-serif;fill:currentColor}
 .measurement svg line{stroke:currentColor;opacity:.38}
 .measurement svg .guide{stroke:#168374;opacity:.85;stroke-width:2}
-.lab-links,.book-downloads{font-size:.92em;line-height:1.9;overflow-wrap:anywhere}
+.lab-links{font-size:.92em;line-height:1.9;overflow-wrap:anywhere}
 main .book-downloads{margin-bottom:1.2em}
 main img:not(.cover){height:auto;max-width:100%}
 main pre {max-width:100%}
@@ -434,4 +434,16 @@ main li{overflow-wrap:anywhere}
  main h1 {font-size:1.85rem}
  .measurement{padding:.75rem}
 }
-@media print{.measurement,.filtertools,.lab-links,.book-downloads{display:none!important}}
+@media print{.measurement,.filtertools,.lab-links{display:none!important}}
+
+/* Book and chapter downloads */
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}

@@ -12,7 +12,7 @@ description: "Segmentation, Neighbourhoods and Spatial Variation. Six worked exa
 cover-image: "images/cover.png"
 ---
 
-# Welcome! {#sec-index .unnumbered}
+# Spatial Image Analysis in R {#sec-index .unnumbered}
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
@@ -20,9 +20,7 @@ cover-image: "images/cover.png"
 :::
 <!-- page-provenance:end -->
 
-<a href="https://cttir.github.io/spatial-image-analysis-in-r/"><img src="images/cover.png" width="250" align="right" alt="Spatial Image Analysis in R cover" class="cover" /></a> Welcome to **Spatial Image Analysis in R**.
-
-An image contains five objects, four of which form a connected group. How many neighbours does an object have on average? Exclusion of the isolated object has no effect on the edge list. It does, however, alter the denominator of the mean.
+<a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-resources.html" aria-label="Browse tutorials for Spatial Image Analysis in R"><img src="images/cover-web.png" width="188" align="right" alt="Spatial Image Analysis in R cover" class="cover" /></a> An image contains five objects, four of which form a connected group. How many neighbours does an object have on average? Exclusion of the isolated object has no effect on the edge list. It does, however, alter the denominator of the mean.
 
 The first part follows an object from a line of pixels to an entry in the combined table of an image. The second part examines the classification of an object, the definition of its neighbourhood and the comparison of independently sampled images. The PhenoLoom examples retain the connection between the image, the object table and the graph.
 

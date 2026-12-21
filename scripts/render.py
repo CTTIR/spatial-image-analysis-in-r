@@ -16,12 +16,30 @@ for src in ('preamble.tex','provenance.tex','titlepage.tex','header.html','after
     (dest/'style'/src).unlink(missing_ok=True)
 (dest/'.nojekyll').touch()
 run(sys.executable,'scripts/build-download-manifest.py')
+
+
+ICON = {'pdf':'<path d="M14 2H5v20h14V7z"/><path d="M14 2v6h5M8 13h8M8 17h6"/>','epub':'<path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"/>'}
+
+def download_group(label, base):
+    buttons = []
+    for ext, icon in ICON.items():
+        name = f"Download {label.lower()} as {ext.upper()}"
+        buttons.append(
+            f'<a href="{base}.{ext}" download aria-label="{name}" title="{name}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg>'
+            f'<span>{ext.upper()}</span></a>'
+        )
+    return (f'<div class="book-download-group"><span class="book-download-label">{label}</span>'
+            + ''.join(buttons) + '</div>')
+
 for page in dest.glob('*.html'):
     t=page.read_text()
     t=re.sub(r"""<script\b[^>]*\bsrc=["']https://kit\.fontawesome\.com/[^"']+["'][^>]*>\s*</script>""",'',t,flags=re.I)
     t=re.sub(r'<script src="https://cdnjs.cloudflare.com/ajax/libs/[^/]+/[^/]+/([^"]+)"[^>]*></script>',r'<script src="style/vendor/\1"></script>',t)
+    t=t.replace('/images/cover.png"', '/images/cover-web.png"')
     if '<main' in t:
-        panel='<nav aria-label="Book downloads" class="book-downloads"><a href="'+slug+'.pdf">Entire book (PDF)</a> · <a href="'+slug+'.epub">Entire book (EPUB)</a>'
+        panel = '<nav class="book-downloads book-downloads--unified" aria-label="Book downloads">'
+        panel += download_group("Entire book", slug)
         if page.name.startswith('sec-ch-'):
             chapter=next(p for p in Path('chapters').glob('*.Rmd') if '#'+page.stem+'}' in p.read_text())
             n=int(chapter.name[:2])
@@ -35,7 +53,7 @@ for page in dest.glob('*.html'):
                 else:args+=['--css=style/style.css','--epub-cover-image=images/cover.png']
                 text=chapter.read_text().split('\n',1)[1]
                 subprocess.run(args,input=text,text=True,check=True)
-                panel+=' · <a href="downloads/chapters/'+output.name+'">Chapter '+str(n)+' ('+fmt.upper()+')</a>'
+            panel += download_group("This chapter", "downloads/chapters/" + page.stem)
         panel+='</nav>'
         t=re.sub(r'(<main\b.*?<h1(?: [^>]*)?>.*?</h1>)',lambda m:m[1]+panel,t,count=1,flags=re.S)
     if page.name=='404.html':
