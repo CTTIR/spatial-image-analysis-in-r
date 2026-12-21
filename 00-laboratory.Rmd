@@ -14,7 +14,7 @@ Each directory contains the input script, a numerical extract and the correspond
 
 ## Packages {#sec-packages .unnumbered}
 
-The reference calculations use base R. For all six additional examples, including the optional interactive figures, the following packages are used. See the [package catalogue](https://cttir.r-universe.dev/) for availability. The [laboratory directory](https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs) records the package versions used for the examples.
+The reference calculations use base R. For the first six examples, including the optional interactive figures, the following packages are used. See the [package catalogue](https://cttir.r-universe.dev/) for availability. The [laboratory directory](https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs) records the package versions used for the examples.
 
 ```r
 pkgs <- c("cellspecR",
@@ -34,6 +34,12 @@ install.packages(pkgs, repos = repos)
 ## Data and interpretation {#sec-data .unnumbered}
 
 The exercises use constructed data or examples supplied with the packages. Numerical agreement within an exercise demonstrates the stated calculation under its assumptions. An estimate of performance with new observations requires an independent comparison. Record the software versions with the results using `sessionInfo()`.
+
+## Public data in R {#sec-public .unnumbered}
+
+The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields.
+
+Install Seurat and SeuratObject from CRAN. Use BiocManager for cytomapper, EBImage, SpatialExperiment, S4Vectors and SummarizedExperiment. The demonstration uses marker intensities. When Seurat looks for a counts layer it may issue a message because this example deliberately stores only the transformed data layer. The [version table](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/versions.csv) records the packages used in the calculations. Each chapter identifies the original data source and the changes made for the example.
 
 ## Sources {#sec-sources .unnumbered}
 

@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-denominators-for-a-positive-signal.html"><span class="header-section-number">4</span> Denominators for a positive signal</a></li>
 <li><a class="" href="sec-ch-05-the-denominator-of-the-mean-degree.html"><span class="header-section-number">5</span> The denominator of the mean degree</a></li>
 <li><a class="" href="sec-ch-06-comparing-independent-images.html"><span class="header-section-number">6</span> Comparing independent images</a></li>
+<li><a class="" href="sec-ch-07-multiplex-channel-shift.html"><span class="header-section-number">7</span> Aligning channels before correcting spillover</a></li>
+<li><a class="" href="sec-ch-08-mask-label-table.html"><span class="header-section-number">8</span> Carrying object labels from masks into a table</a></li>
+<li><a class="" href="sec-ch-09-seurat-protein-assay.html"><span class="header-section-number">9</span> Moving protein measurements into Seurat</a></li>
+<li><a class="" href="sec-ch-10-seurat-graph-marker-calls.html"><span class="header-section-number">10</span> Comparing a feature graph with marker calls</a></li>
+<li><a class="" href="sec-ch-11-spatial-neighbour-null.html"><span class="header-section-number">11</span> Measuring neighbourhoods within a single field</a></li>
+<li><a class="" href="sec-ch-12-field-specimen-comparison.html"><span class="header-section-number">12</span> Comparing specimens with unequal numbers of fields</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -85,7 +91,7 @@
 <div id="sec-packages" class="section level2 unnumbered">
 <h2>Packages<a class="anchor" aria-label="anchor" href="#sec-packages"><i class="fas fa-link"></i></a>
 </h2>
-<p>The reference calculations use base R. For all six additional examples, including the optional interactive figures, the following packages are used. See the <a href="https://cttir.r-universe.dev/">package catalogue</a> for availability. The <a href="https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs">laboratory directory</a> records the package versions used for the examples.</p>
+<p>The reference calculations use base R. For the first six examples, including the optional interactive figures, the following packages are used. See the <a href="https://cttir.r-universe.dev/">package catalogue</a> for availability. The <a href="https://github.com/CTTIR/spatial-image-analysis-in-r/tree/main/labs">laboratory directory</a> records the package versions used for the examples.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"cellspecR"</span>,</span>
 <span>          <span class="st">"dplyr"</span>,</span>
@@ -104,6 +110,12 @@
 <h2>Data and interpretation<a class="anchor" aria-label="anchor" href="#sec-data"><i class="fas fa-link"></i></a>
 </h2>
 <p>The exercises use constructed data or examples supplied with the packages. Numerical agreement within an exercise demonstrates the stated calculation under its assumptions. An estimate of performance with new observations requires an independent comparison. Record the software versions with the results using <code><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo()</a></code>.</p>
+</div>
+<div id="sec-public" class="section level2 unnumbered">
+<h2>Public data in R<a class="anchor" aria-label="anchor" href="#sec-public"><i class="fas fa-link"></i></a>
+</h2>
+<p>The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields.</p>
+<p>Install Seurat and SeuratObject from CRAN. Use BiocManager for cytomapper, EBImage, SpatialExperiment, S4Vectors and SummarizedExperiment. The demonstration uses marker intensities. When Seurat looks for a counts layer it may issue a message because this example deliberately stores only the transformed data layer. The <a href="https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/versions.csv">version table</a> records the packages used in the calculations. Each chapter identifies the original data source and the changes made for the example.</p>
 </div>
 <div id="sec-sources" class="section level2 unnumbered">
 <h2>Sources<a class="anchor" aria-label="anchor" href="#sec-sources"><i class="fas fa-link"></i></a>
@@ -355,6 +367,7 @@ main .book-downloads--unified a {min-height:40px;box-sizing:border-box;}
 <li><a class="nav-link" href="#sec-calculations">The two calculations</a></li>
 <li><a class="nav-link" href="#sec-packages">Packages</a></li>
 <li><a class="nav-link" href="#sec-data">Data and interpretation</a></li>
+<li><a class="nav-link" href="#sec-public">Public data in R</a></li>
 <li><a class="nav-link" href="#sec-sources">Sources</a></li>
 </ul>
 

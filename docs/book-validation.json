@@ -1,10 +1,10 @@
 {
-  "html_pages": 13,
-  "book_pages": 13,
-  "local_references": 623,
+  "html_pages": 20,
+  "book_pages": 19,
+  "local_references": 1063,
   "artifacts": {
-    "pdf_pages": 43,
-    "epub_members": 29
+    "pdf_pages": 68,
+    "epub_members": 41
   },
   "errors": []
 }

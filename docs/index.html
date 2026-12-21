@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Spatial Image Analysis in R</title>
 <meta name="author" content="R. Heller">
-<meta name="description" content="Segmentation, Neighbourhoods and Spatial Variation. Six worked examples with data, code and independent checks.">
+<meta name="description" content="Segmentation, Neighbourhoods and Spatial Variation. Twelve worked examples with data, code and independent checks.">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Spatial Image Analysis in R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://cttir.github.io/spatial-image-analysis-in-r/">
 <meta property="og:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover-web.png">
-<meta property="og:description" content="Segmentation, Neighbourhoods and Spatial Variation. Six worked examples with data, code and independent checks.">
+<meta property="og:description" content="Segmentation, Neighbourhoods and Spatial Variation. Twelve worked examples with data, code and independent checks.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Spatial Image Analysis in R">
-<meta name="twitter:description" content="Segmentation, Neighbourhoods and Spatial Variation. Six worked examples with data, code and independent checks.">
+<meta name="twitter:description" content="Segmentation, Neighbourhoods and Spatial Variation. Twelve worked examples with data, code and independent checks.">
 <meta name="twitter:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover-web.png">
 <!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-denominators-for-a-positive-signal.html"><span class="header-section-number">4</span> Denominators for a positive signal</a></li>
 <li><a class="" href="sec-ch-05-the-denominator-of-the-mean-degree.html"><span class="header-section-number">5</span> The denominator of the mean degree</a></li>
 <li><a class="" href="sec-ch-06-comparing-independent-images.html"><span class="header-section-number">6</span> Comparing independent images</a></li>
+<li><a class="" href="sec-ch-07-multiplex-channel-shift.html"><span class="header-section-number">7</span> Aligning channels before correcting spillover</a></li>
+<li><a class="" href="sec-ch-08-mask-label-table.html"><span class="header-section-number">8</span> Carrying object labels from masks into a table</a></li>
+<li><a class="" href="sec-ch-09-seurat-protein-assay.html"><span class="header-section-number">9</span> Moving protein measurements into Seurat</a></li>
+<li><a class="" href="sec-ch-10-seurat-graph-marker-calls.html"><span class="header-section-number">10</span> Comparing a feature graph with marker calls</a></li>
+<li><a class="" href="sec-ch-11-spatial-neighbour-null.html"><span class="header-section-number">11</span> Measuring neighbourhoods within a single field</a></li>
+<li><a class="" href="sec-ch-12-field-specimen-comparison.html"><span class="header-section-number">12</span> Comparing specimens with unequal numbers of fields</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -78,11 +84,13 @@
 <!-- page-provenance:end -->
 <p><a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-resources.html" aria-label="Browse tutorials for Spatial Image Analysis in R"><img src="images/cover-web.png" width="188" align="right" alt="Spatial Image Analysis in R cover" class="cover"></a> An image contains five objects, four of which form a connected group. How many neighbours does an object have on average? Exclusion of the isolated object has no effect on the edge list. It does, however, alter the denominator of the mean.</p>
 <p>The first part follows an object from a line of pixels to an entry in the combined table of an image. The second part examines the classification of an object, the definition of its neighbourhood and the comparison of independently sampled images. The PhenoLoom examples retain the connection between the image, the object table and the graph.</p>
+<p>The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields. <a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-ch-07-multiplex-channel-shift.html">Start Part III</a>.</p>
 <div id="sec-reading" class="section level2 unnumbered">
 <h2>How to use this book<a class="anchor" aria-label="anchor" href="#sec-reading"><i class="fas fa-link"></i></a>
 </h2>
 <p>Each chapter begins with a calculation that can be repeated in a new R session. A second example examines the corresponding result in a larger dataset or with a different measurement procedure. Its table, figure and script refer to the same observations. The exercise at the end of the chapter can be answered independently of the packages.</p>
-<p>The <a href="sec-laboratory.html#sec-laboratory">laboratory guide</a> lists the software and data sources. The <a href="sec-resources.html#sec-resources">tutorial index</a> links to the 278 related examples in the CTTIR collection.</p>
+<p>The <a href="sec-laboratory.html#sec-laboratory">laboratory guide</a> lists the software and data sources. The <a href="sec-resources.html#sec-resources">tutorial index</a> links to the 284 related examples in the CTTIR collection.</p>
+<p>The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields.</p>
 </div>
 <div id="sec-overview" class="section level2 unnumbered">
 <h2>Chapters<a class="anchor" aria-label="anchor" href="#sec-overview"><i class="fas fa-link"></i></a>

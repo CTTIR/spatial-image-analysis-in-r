@@ -1,0 +1,98 @@
+# Moving protein measurements into Seurat {#sec-ch-09-seurat-protein-assay}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Mean signal per labelled area is a continuous measurement. An assay may use the word counts for its stored values even when the entries describe pixel intensities averaged within a mask. Applying a library size correction intended for sequencing reads changes the question. Here we retain the original intensity matrix and apply the inverse hyperbolic sine once, with a divisor of one.
+
+The cytomapper example contains 362 cells from three fields. The 5 by 362 matrix has one column per cell. Its annotation table has 362 rows. We retain the image name as well as each cell identifier because two fields may contain the same local object number.
+
+## A calculation by hand {#sec-ch-09-seurat-protein-assay-calculation}
+
+The new order of cell identifiers is 23, 18 and 30. A measurement vector stored in order 18, 30 and 23 must be rearranged before use. Matching the two lists gives positions three, one and two. A check on dimensions alone would accept either ordering. Also check for duplicate keys and for identifiers that remained unmatched.
+
+```r
+id <- c(23, 18, 30)
+source <- c(18,30,23)
+out <- data.frame(Cell = id, Position = match(id,source),
+                  Intensity = c(7,4,9)[match(id,source)])
+print(out)
+```
+
+| Cell | Position | Intensity |
+| --- | --- | --- |
+| 23 | 3 | 9 |
+| 18 | 1 | 7 |
+| 30 | 2 | 4 |
+
+```{=html}
+<div class="measurement" data-lab="9" data-section="B9"></div>
+```
+
+## A protein assay in Seurat and SpatialExperiment {#sec-ch-09-seurat-protein-assay-measurement}
+
+Read the original assay and compare its column names to the row names of the annotation table. Store transformed intensities in the data layer of a Seurat version 5 protein assay. Seurat may report that a counts layer is absent. We deliberately supplied a data layer and verify its values after construction. In SpatialExperiment we retain the untransformed assay and supply spatial coordinates separately.
+
+The field viewer uses the positions supplied in the cell table. A cropped raster can have a different origin. Before drawing these points on an image, recover the crop offset or verify the transformation with labelled landmarks. The rings indicate distances between centres in one field.
+
+```{=html}
+<p class="lab-links"><a href="labs/9/calculation.R" download>Calculation in R</a> · <a href="labs/9/example.R" download>Complete R script</a> · <a href="labs/9/observations.csv" download>Data</a> · <a href="labs/9/comparison.csv" download>Results</a> · <a href="labs/9/comparison.png" download>Figure</a></p>
+```
+
+```r
+data(pancreasSCE, package = "cytomapper")
+m <- SummarizedExperiment::assay(pancreasSCE, "counts")
+d <- as.data.frame(SummarizedExperiment::colData(pancreasSCE))
+stopifnot(identical(colnames(m), rownames(d)), !anyDuplicated(colnames(m)))
+xy <- as.matrix(d[, c("Pos_X", "Pos_Y")])
+
+protein <- asinh(m)
+assay <- SeuratObject::CreateAssay5Object(data = protein)
+obj <- Seurat::CreateSeuratObject(counts = assay, assay = "Protein", meta.data = d)
+layer <- SeuratObject::LayerData(obj, assay = "Protein", layer = "data")
+stopifnot(identical(dimnames(layer), dimnames(m)),
+          max(abs(as.matrix(layer) - protein)) < 1e-8)
+
+spe <- SpatialExperiment::SpatialExperiment(
+  assays = list(intensity = m), spatialCoords = xy,
+  colData = S4Vectors::DataFrame(d))
+stopifnot(identical(colnames(spe), colnames(obj)),
+          all(SpatialExperiment::spatialCoords(spe) == xy))
+obs <- data.frame(id = colnames(m), image = d$ImageNb, xy, t(protein))
+tab <- data.frame(Marker = rownames(m), Raw = rowMeans(m),
+                  Transformed = rowMeans(protein), After = asinh(rowMeans(m)))
+```
+
+| Marker | Raw | Transformed | After |
+| --- | --- | --- | --- |
+| H3 | 15.143 | 3.2129 | 3.4118 |
+| CD99 | 9.2379 | 2.3086 | 2.9194 |
+| PIN | 2.2992 | 0.8156 | 1.5699 |
+| CD8a | 0.34617 | 0.26568 | 0.3396 |
+| CDH | 5.4102 | 2.1559 | 2.3899 |
+
+![Cell centres in three separate fields with colour mapped to transformed PIN intensity.](images/9.png){width=98%}
+
+```{=html}
+<p><a href="labs/9/atlas.html" target="_blank" rel="noopener">Explore the cell map in a separate window</a></p>
+<iframe title="Explore the cell map" src="labs/9/atlas.html" loading="lazy" style="border:0;border-radius:12px;width:100%;height:clamp(670px,85vh,890px)"></iframe>
+```
+
+For PIN, the mean of transformed values is approximately 0.816. Transforming the raw mean gives about 1.570. The two operations coincide for a constant signal but give markedly different answers here. The difference follows from the nonlinear transformation. It provides no evidence of a change introduced by the transfer.
+
+## What changes with the assumption? {#sec-ch-09-seurat-protein-assay-review}
+
+Reverse two annotation rows and run the first check again. Restore the original order by matching names before proceeding to the graphs. When sharing the result identify the assay, layer, transformation and coordinate units. The Seurat and Bioconductor teams have made these distinctions inspectable, which is essential when the next analyst works in another data structure.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-protein-assay.html) includes the [full plotting commands](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/9/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-09-seurat-protein-assay-data}
+
+[Damond et al. (2019)](https://doi.org/10.1016/j.cmet.2018.11.014) published the imaging mass cytometry study. [Eling, Damond, Hoch and Bodenmiller](https://doi.org/10.1093/bioinformatics/btaa1061) made a small, documented subset available through [cytomapper](https://bioconductor.org/packages/cytomapper/).
+
+The Satija Lab and collaborators developed Seurat and its assay and graph infrastructure. Their work makes it possible to keep cell identity across several representations. See [Satija et al. (2015)](https://doi.org/10.1038/nbt.3192), [Hao et al. (2021)](https://doi.org/10.1016/j.cell.2021.04.048), [Hao et al. (2023)](https://doi.org/10.1038/s41587-023-01767-y) and the [Seurat guide to imaging data](https://satijalab.org/seurat/articles/spatial_vignette_2).
+
+[Righelli et al. (2022)](https://doi.org/10.1093/bioinformatics/btac299) describe SpatialExperiment. The [SummarizedExperiment](https://bioconductor.org/packages/SummarizedExperiment/) and [S4Vectors](https://bioconductor.org/packages/S4Vectors/) teams provide the aligned assays and annotation tables.

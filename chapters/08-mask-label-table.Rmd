@@ -1,0 +1,91 @@
+# Carrying object labels from masks into a table {#sec-ch-08-mask-label-table}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+A label in an image identifies a set of pixels. Label 824 need not be the eight hundred and twenty fourth object in the current crop. Numbering a table consecutively after cropping would break the link to the original mask. We preserve the positive integer labels and carry the image identifier when combining fields.
+
+A second question concerns partial objects. A label that touches the boundary may continue outside the recorded area. Its area is then a lower bound for the full object. Excluding all such labels changes the population represented in the table. Both the number and the measurements of the objects removed are worth reporting.
+
+## A calculation by hand {#sec-ch-08-mask-label-table-calculation}
+
+In a row of seven pixels the first belongs to the background. Three pixels carry label 3, two carry label 8 and one carries label 11. Sum the intensities within each label before dividing by its pixel count. The background reading of 50 contributes to none of these means. The sum of the three areas is six. This equality is a simple way to detect inadvertent duplication after joining measurements to labels.
+
+```r
+id <- c(0,3,3,3,8,8,11)
+v <- c(50,6,9,6,7,9,2)
+out <- aggregate(cbind(Area = rep(1,6), Signal = v[-1]), list(ID = id[-1]), sum)
+out$Mean <- out$Signal/out$Area
+print(out)
+```
+
+| ID | Area | Signal | Mean |
+| --- | --- | --- | --- |
+| 3 | 3 | 21 | 7 |
+| 8 | 2 | 16 | 8 |
+| 11 | 1 | 2 | 2 |
+
+```{=html}
+<div class="measurement" data-lab="8" data-section="B8"></div>
+```
+
+## Checking a cell table against a labelled mask {#sec-ch-08-mask-label-table-measurement}
+
+Use the first image and mask distributed with cytomapper. Extract the H3 channel and identify all labels present in the first and last rows and columns. For each positive label, retain its area, mean signal and border indicator. The independent threshold in segmantR uses the same H3 channel after division by its maximum. The minimum region size is five pixels.
+
+In the left panel the supplied object labels have different colours. The white contour outlines the threshold result. For each supplied label calculate the fraction of its pixels covered by this second mask. This fraction measures coverage of a labelled region by the thresholded signal. It gives no penalty for positive pixels outside the region.
+
+```{=html}
+<p class="lab-links"><a href="labs/8/calculation.R" download>Calculation in R</a> · <a href="labs/8/example.R" download>Complete R script</a> · <a href="labs/8/observations.csv" download>Data</a> · <a href="labs/8/comparison.csv" download>Results</a> · <a href="labs/8/comparison.png" download>Figure</a></p>
+```
+
+```r
+suppressPackageStartupMessages(library(cytomapper))
+data(pancreasImages, package = "cytomapper")
+data(pancreasMasks, package = "cytomapper")
+channels <- channelNames(pancreasImages)
+img <- as.array(pancreasImages[[1]])
+mask <- as.matrix(pancreasMasks[[1]])
+stopifnot(identical(dim(mask), dim(img)[1:2]), channels[1] == "H3")
+
+a <- img[, , 1]
+threshold <- segmantR::sg_segment_threshold(
+  segmantR::new_sg_image(a/max(a)), method = "otsu",
+  min_area = 5L, morphology = list(open = 1L, fill_holes = TRUE))$labels
+ids <- sort(unique(c(mask[mask > 0])))
+edge <- unique(c(mask[c(1,100), ], mask[, c(1,100)]))
+obs <- do.call(rbind, lapply(ids, function(id) {
+  take <- mask == id
+  data.frame(id, edge = id %in% edge, area = sum(take), meanH3 = mean(a[take]),
+             overlap = mean(threshold[take] > 0))
+}))
+tab <- aggregate(cbind(area, meanH3, overlap) ~ edge, obs, mean)
+tab$Objects <- as.integer(table(obs$edge))
+stopifnot(sum(obs$area) == sum(mask > 0))
+```
+
+| edge | area | meanH3 | overlap | Objects |
+| --- | --- | --- | --- | --- |
+| FALSE | 64.566 | 10.715 | 0.028716 | 76 |
+| TRUE | 37.946 | 12.442 | 0.043418 | 37 |
+
+![Object labels and threshold outlines beside the area and overlap of individual objects.](images/8.png){width=98%}
+
+Of the 113 objects, 37 touch the crop boundary. Their mean area is about 38 pixels, compared with about 65 in the interior. Mean H3 intensity follows the opposite ordering. Exclusion on geometric grounds can therefore affect the signal distribution used later for phenotyping.
+
+## What changes with the assumption? {#sec-ch-08-mask-label-table-review}
+
+Increase the minimum area and repeat the threshold calculation. The supplied labels and their areas should remain fixed. If the overlap falls to zero inspect the threshold mask before interpreting the result. A nuclear signal occupies only part of many labelled regions. Establish which compartment each mask is meant to represent before using one to evaluate the other.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spatial-imaging/mask-label-table.html) includes the [full plotting commands](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/8/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-08-mask-label-table-data}
+
+[Damond et al. (2019)](https://doi.org/10.1016/j.cmet.2018.11.014) published the imaging mass cytometry study. [Eling, Damond, Hoch and Bodenmiller](https://doi.org/10.1093/bioinformatics/btaa1061) made a small, documented subset available through [cytomapper](https://bioconductor.org/packages/cytomapper/).
+
+[Pau et al. (2010)](https://doi.org/10.1093/bioinformatics/btq046) developed EBImage, the image infrastructure underlying these crops.
+
+[segmantR · R. Heller and contributors](https://github.com/CTTIR/segmantR/tree/6e707d8ab0111d1b10f2859c98ef88848e2b9752) provide the package interface used here.

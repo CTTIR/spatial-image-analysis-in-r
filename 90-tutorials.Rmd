@@ -6,13 +6,22 @@
 :::
 <!-- page-provenance:end -->
 
-The following 278 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The [CTTIR tutorial collection](https://cttir.github.io/tutorials/) also includes related statistical methods.
+The following 284 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and results. The [CTTIR tutorial collection](https://cttir.github.io/tutorials/) also includes related statistical methods.
 
 An example marked as a simulation illustrates a package interface using simulated values. It cannot establish the behaviour of the corresponding instrument.
 
 ```{=html}
 <div class="filtertools"></div>
 ```
+
+## Imaging workflow {#sec-package-workflow .unnumbered}
+
+- [Correcting a translated marker image](https://cttir.github.io/tutorials/tutorials/spatial-imaging/multiplex-channel-shift.html)
+- [Checking a cell table against a labelled mask](https://cttir.github.io/tutorials/tutorials/spatial-imaging/mask-label-table.html)
+- [A protein assay in Seurat and SpatialExperiment](https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-protein-assay.html)
+- [Seurat communities and a fixed marker rule](https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-graph-marker-calls.html)
+- [A neighbourhood comparison within each field](https://cttir.github.io/tutorials/tutorials/spatial-imaging/spatial-neighbour-null.html)
+- [Unequal numbers of fields per specimen](https://cttir.github.io/tutorials/tutorials/spatial-imaging/field-specimen-comparison.html)
 
 ## bloodspottR {#sec-package-bloodspottr .unnumbered}
 

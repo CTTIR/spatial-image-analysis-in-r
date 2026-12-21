@@ -1,0 +1,87 @@
+# Comparing specimens with unequal numbers of fields {#sec-ch-12-field-specimen-comparison}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+A specimen with six fields can influence a comparison six times as much as a specimen with one field. That weighting may be useful for estimating the mean of a randomly chosen image. It can be misleading when the unit of interest is a person. The distinction matters even when all individual measurements are correct.
+
+The three published fields in our example do not provide the independent series required for this exercise. We use their transformed signal only to set a plausible centre for a simulation. All group assignments, the 36 specimens and the variation between fields are constructed. No group comparison is made on the original participants.
+
+## A calculation by hand {#sec-ch-12-field-specimen-comparison-calculation}
+
+Each of two groups contains two specimens. In the first group the high value of eight occurs in six fields and the low value of two in one. In the second group the high value of nine occurs in one field and the low value of three in six. With equal weight per specimen the means are five and six. Weighting by the number of fields reverses the order. Reproduce the two numerators before calculating the means.
+
+```r
+group <- c(1,1,2,2)
+fields <- c(6,1,1,6)
+score <- c(8,2,9,3)
+out <- data.frame(Group = 1:2, Equal = as.numeric(tapply(score,group,mean)),
+                  Pooled = as.numeric(tapply(score*fields,group,sum)/tapply(fields,group,sum)))
+print(out)
+```
+
+| Group | Equal | Pooled |
+| --- | --- | --- |
+| 1 | 5 | 7.1429 |
+| 2 | 6 | 3.8571 |
+
+```{=html}
+<div class="measurement" data-lab="12" data-section="B12"></div>
+```
+
+## Unequal numbers of fields per specimen {#sec-ch-12-field-specimen-comparison-measurement}
+
+Calculate one mean transformed PIN intensity per reference image and use the average of those means as a location parameter. Generate one random effect per simulated specimen. All its fields inherit this value. An additional error varies from field to field. The model includes an additive difference of 0.24 units between groups.
+
+Allocate specimens 1 to 24 to the development series and retain 25 to 36 for the second comparison. Average within specimen before fitting either model. The open circles show individual measurements. Each filled point gives the value that enters the linear model. The vertical line separates the two series.
+
+```{=html}
+<p class="lab-links"><a href="labs/12/calculation.R" download>Calculation in R</a> · <a href="labs/12/example.R" download>Complete R script</a> · <a href="labs/12/observations.csv" download>Data</a> · <a href="labs/12/comparison.csv" download>Results</a> · <a href="labs/12/comparison.png" download>Figure</a></p>
+```
+
+```r
+data(pancreasSCE, package = "cytomapper")
+m <- SummarizedExperiment::assay(pancreasSCE, "counts")
+d <- as.data.frame(SummarizedExperiment::colData(pancreasSCE))
+stopifnot(identical(colnames(m), rownames(d)), !anyDuplicated(colnames(m)))
+xy <- as.matrix(d[, c("Pos_X", "Pos_Y")])
+
+set.seed(235)
+centres <- tapply(asinh(m["PIN", ]), d$ImageNb, mean)
+person <- rep(1:36, 1 + (1:36 %% 5))
+obs <- data.frame(person, group = person %% 2, test = person > 24)
+u <- rnorm(36, mean(centres), .32)
+obs$value <- u[person] + .24*obs$group + rnorm(nrow(obs), sd = .19)
+avg <- aggregate(value ~ person + group + test, obs, mean)
+summarise <- function(z) {
+  model <- lm(value ~ group, z)
+  ci <- confint(model, "group")
+  data.frame(Series = if (z$test[1]) "Holdout" else "Development",
+             Units = nrow(z), Difference = unname(coef(model)[2]),
+             Lower = ci[1], Upper = ci[2])
+}
+tab <- rbind(summarise(subset(avg, !test)), summarise(subset(avg, test)))
+stopifnot(sum(tab$Units) == 36)
+```
+
+| Series | Units | Difference | Lower | Upper |
+| --- | --- | --- | --- | --- |
+| Development | 24 | 0.22484 | -0.083999 | 0.53367 |
+| Holdout | 12 | 0.15664 | -0.32085 | 0.63414 |
+
+![Simulated field measurements and specimen means in a development and a held-out series.](images/12.png){width=98%}
+
+The estimated differences are about 0.22 and 0.16. Both intervals include zero. The second interval is wider, as might be expected with twelve independent units. The known value of 0.24 is a property of the simulation. The observed difference will vary with the particular sample, even when the calculation is correct.
+
+## What changes with the assumption? {#sec-ch-12-field-specimen-comparison-review}
+
+Repeat the analysis with each field as a separate row and compare the estimated standard errors. Such a model ignores the shared specimen effect. A mixed effects model can retain the individual fields while accounting for the grouping. State whether the target is an average specimen or an average field and describe how the fields were selected. Retain the allocation when reporting a second series.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spatial-imaging/field-specimen-comparison.html) includes the [full plotting commands](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/12/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-12-field-specimen-comparison-data}
+
+[Damond et al. (2019)](https://doi.org/10.1016/j.cmet.2018.11.014) published the imaging mass cytometry study. [Eling, Damond, Hoch and Bodenmiller](https://doi.org/10.1093/bioinformatics/btaa1061) made a small, documented subset available through [cytomapper](https://bioconductor.org/packages/cytomapper/).

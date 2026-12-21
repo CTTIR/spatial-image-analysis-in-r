@@ -8,7 +8,7 @@ documentclass: book
 classoption: [oneside, openany]
 github-repo: "CTTIR/spatial-image-analysis-in-r"
 url: https://cttir.github.io/spatial-image-analysis-in-r/
-description: "Segmentation, Neighbourhoods and Spatial Variation. Six worked examples with data, code and independent checks."
+description: "Segmentation, Neighbourhoods and Spatial Variation. Twelve worked examples with data, code and independent checks."
 cover-image: "images/cover.png"
 ---
 
@@ -24,11 +24,15 @@ cover-image: "images/cover.png"
 
 The first part follows an object from a line of pixels to an entry in the combined table of an image. The second part examines the classification of an object, the definition of its neighbourhood and the comparison of independently sampled images. The PhenoLoom examples retain the connection between the image, the object table and the graph.
 
+The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields. [Start Part III](https://cttir.github.io/spatial-image-analysis-in-r/sec-ch-07-multiplex-channel-shift.html).
+
 ## How to use this book {#sec-reading .unnumbered}
 
 Each chapter begins with a calculation that can be repeated in a new R session. A second example examines the corresponding result in a larger dataset or with a different measurement procedure. Its table, figure and script refer to the same observations. The exercise at the end of the chapter can be answered independently of the packages.
 
-The [laboratory guide](#sec-laboratory) lists the software and data sources. The [tutorial index](#sec-resources) links to the 278 related examples in the CTTIR collection.
+The [laboratory guide](#sec-laboratory) lists the software and data sources. The [tutorial index](#sec-resources) links to the 284 related examples in the CTTIR collection.
+
+The third part follows public imaging mass cytometry data through registration, segmentation, transfer to Seurat and a comparison of spatial neighbourhoods. Its final example uses simulated specimens to separate the number of people from the number of fields.
 
 ## Chapters {#sec-overview .unnumbered}
 

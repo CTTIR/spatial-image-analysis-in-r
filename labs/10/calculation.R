@@ -1,0 +1,5 @@
+x <- c(0, .8, 1.1, 1.2, 1.3, 3)
+out <- data.frame(Cutoff = c(.75,1,1.25,1.5))
+out$High <- vapply(out$Cutoff, function(k) sum(x > k), 0L)
+print(out)
+write.csv(out, "calculation.csv", row.names = FALSE)

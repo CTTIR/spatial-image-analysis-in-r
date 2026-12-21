@@ -4,7 +4,7 @@ import os,json,csv,subprocess,re,zipfile,tempfile,shutil
 from pypdf import PdfReader
 os.chdir(Path(__file__).resolve().parents[1])
 chapters=sorted(Path('chapters').glob('*.Rmd'))
-assert len(chapters)==6
+assert len(chapters)==12
 with tempfile.TemporaryDirectory() as d:
     d=Path(d)
     for n,ch in enumerate(chapters,1):
@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as d:
         assert doc.exists() and 'data-lab=' in doc.read_text(),ch
 for ext in ['pdf','epub']:
     files=list(Path('docs').glob('*.'+ext))+list(Path('docs/downloads/chapters').glob('*.'+ext))
-    assert len(files)==7
+    assert len(files)==13
     for p in files:
         if ext=='pdf':
             doc=PdfReader(p)
@@ -34,4 +34,4 @@ for ext in ['pdf','epub']:
 links=list(csv.DictReader(open('labs/tutorials.csv')))
 assert len(links)==len(set(a['URL'] for a in links))
 assert all(a['URL'] in Path('docs/sec-resources.html').read_text()for a in links)
-print('Verified six chapters and',len(links),'tutorial links')
+print('Verified twelve chapters and',len(links),'tutorial links')

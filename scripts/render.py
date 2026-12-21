@@ -12,6 +12,8 @@ for fmt in ['bs4_book','epub_book','pdf_book']:
     run('Rscript','--vanilla','-e',f'options(tinytex.install_packages=FALSE,tinytex.tlmgr_update=FALSE); bookdown::render_book("index.Rmd",output_format="bookdown::{fmt}",quiet=TRUE)')
 for src in ['labs','style','images']:
     shutil.copytree(src,dest/src,dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.html','*.tex','*.csl'))
+for atlas in Path("labs").glob("*/atlas.html"):
+    shutil.copyfile(atlas, dest / atlas)
 for src in ('preamble.tex','provenance.tex','titlepage.tex','header.html','after-body.html','vancouver.csl'):
     (dest/'style'/src).unlink(missing_ok=True)
 (dest/'.nojekyll').touch()

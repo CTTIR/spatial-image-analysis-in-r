@@ -1,0 +1,96 @@
+# Measuring neighbourhoods within a single field {#sec-ch-11-spatial-neighbour-null}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Every cell in a field has the same marker state. Each of its six nearest neighbours will share that state regardless of where the cells lie. The proportion of agreeing neighbours is one. Randomly rearranging the labels gives exactly the same result. A high proportion of matching labels can therefore tell us very little about spatial organisation.
+
+The other two fields in this example contain a mixture of states. We compare the observed agreement with the mean obtained by permuting the labels separately inside each image. This preserves the number of cells, the coordinates and the marginal frequency of each state.
+
+## A calculation by hand {#sec-ch-11-spatial-neighbour-null-calculation}
+
+With four points, list all pairwise distances once. Exclude each point from its own neighbourhood. A radius of one joins only the first two points. Increasing the radius to 1.5 includes a third point. The distant fourth point remains isolated until the radius reaches its nearest neighbour. A fixed number of neighbours would always give this last point a connection even across a large gap.
+
+```r
+xy <- cbind(c(0,1,2,7), c(0,0,1,1))
+D <- as.matrix(dist(xy))
+diag(D) <- Inf
+out <- data.frame(Radius = c(1,1.5,2.5,5.5))
+out$Edges <- sapply(out$Radius, function(r) sum(D <= r)/2)
+out$Isolated <- sapply(out$Radius, function(r) sum(rowSums(D <= r)==0))
+print(out)
+```
+
+| Radius | Edges | Isolated |
+| --- | --- | --- |
+| 1 | 1 | 2 |
+| 1.5 | 2 | 1 |
+| 2.5 | 3 | 1 |
+| 5.5 | 4 | 0 |
+
+```{=html}
+<div class="measurement" data-lab="11" data-section="B11"></div>
+```
+
+## A neighbourhood comparison within each field {#sec-ch-11-spatial-neighbour-null-measurement}
+
+Use the supplied cell coordinates and split rows by image before calculating distances. Check the first neighbour distance returned by phenoscapR against the distance obtained from FNN. We then retain six neighbours per centre and calculate the proportion sharing its threshold state. The sixth distance records the physical extent of that local comparison in coordinate units.
+
+For two states the quantity twice the product of their local proportions measures diversity. It is zero when all six neighbours agree with each other and reaches one half for a three to three split. A centre can differ from all its neighbours while their diversity remains zero.
+
+```{=html}
+<p class="lab-links"><a href="labs/11/calculation.R" download>Calculation in R</a> · <a href="labs/11/example.R" download>Complete R script</a> · <a href="labs/11/observations.csv" download>Data</a> · <a href="labs/11/comparison.csv" download>Results</a> · <a href="labs/11/comparison.png" download>Figure</a></p>
+```
+
+```r
+data(pancreasSCE, package = "cytomapper")
+m <- SummarizedExperiment::assay(pancreasSCE, "counts")
+d <- as.data.frame(SummarizedExperiment::colData(pancreasSCE))
+stopifnot(identical(colnames(m), rownames(d)), !anyDuplicated(colnames(m)))
+xy <- as.matrix(d[, c("Pos_X", "Pos_Y")])
+
+set.seed(59)
+measure <- function(i) {
+  x <- xy[i, ]
+  v <- asinh(m["PIN", i]) > 1
+  f <- FNN::get.knn(x, k = 6)
+  obj <- phenoscapR::CreateSpatialObject(t(m[, i]), data.frame(x=x[,1], y=x[,2]))
+  near <- phenoscapR::FindNeighbours(obj, k = 1L)
+  stopifnot(max(abs(near@meta_data$nn_distance - f$nn.dist[,1])) < 1e-5)
+  share <- function(y) rowMeans(matrix(y[f$nn.index], ncol = 6) == y)
+  null <- replicate(199, mean(share(sample(v))))
+  freq <- rowMeans(matrix(v[f$nn.index], ncol = 6))
+  data.frame(id = rownames(x), image = d$ImageNb[i], x,
+             agreement = share(v), null = mean(null), diversity = 2*freq*(1-freq),
+             distance = f$nn.dist[,6])
+}
+obs <- do.call(rbind, lapply(split(seq_len(nrow(d)), d$ImageNb), measure))
+tab <- aggregate(cbind(agreement, null, diversity, distance) ~ image, obs, mean)
+```
+
+| image | agreement | null | diversity | distance |
+| --- | --- | --- | --- | --- |
+| 1 | 0.88053 | 0.60754 | 0.12045 | 16.052 |
+| 2 | 0.77596 | 0.49701 | 0.25228 | 15.282 |
+| 3 | 1 | 1 | 0 | 14.63 |
+
+![Neighbour links within three separate images, with brighter points denoting greater local diversity.](images/11.png){width=98%}
+
+In the first field about 88 percent of directed neighbour pairs agree. The permutation mean is about 61 percent. In the third field both values equal one. This is the single state case described above. The figure colours each centre by the diversity of the surrounding six cells. Edges are drawn between centres and can overlap where the relation is reciprocal.
+
+## What changes with the assumption? {#sec-ch-11-spatial-neighbour-null-review}
+
+Repeat the search at three and twelve neighbours. Examine the longest distances near a boundary, where the observed window omits possible neighbours on one side. A permutation over the whole field also assumes that labels can exchange across its compartments. Restrict the permutations if the question concerns local organisation within a particular compartment.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spatial-imaging/spatial-neighbour-null.html) includes the [full plotting commands](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/11/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-11-spatial-neighbour-null-data}
+
+[Damond et al. (2019)](https://doi.org/10.1016/j.cmet.2018.11.014) published the imaging mass cytometry study. [Eling, Damond, Hoch and Bodenmiller](https://doi.org/10.1093/bioinformatics/btaa1061) made a small, documented subset available through [cytomapper](https://bioconductor.org/packages/cytomapper/).
+
+[phenoscapR · R. Heller and contributors](https://github.com/CTTIR/phenoscapR/tree/752e9356506e937a584b3144745a9c86026a8c06) provide the package interface used here.
+
+[FNN](https://cran.r-project.org/package=FNN) supplies the search and the ordered distances to the neighbouring points. The permutation and diversity calculations are given in the script.

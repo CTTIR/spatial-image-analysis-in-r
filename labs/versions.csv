@@ -1,5 +1,12 @@
 Package,Version
+FNN,1.1.4.1
+S4Vectors,0.50.2
+Seurat,5.5.1
+SeuratObject,5.4.0
+SpatialExperiment,1.22.0
+SummarizedExperiment,1.42.0
 cellspecR,1.2.0
+cytomapper,1.24.0
 dplyr,1.2.1
 gatekeepR,1.2.0
 ggplot2,4.0.3

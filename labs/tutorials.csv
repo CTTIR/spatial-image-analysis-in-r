@@ -277,3 +277,9 @@ segmantR,The boundary fraction of a small object,https://cttir.github.io/tutoria
 segmantR,Threshold-based cell segmentation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-segment-threshold.html,0
 segmantR,Trace the coverage contributed by each additional layer,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-mask-stack.html,0
 segmantR,What an affine stretch does to an annotation,https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-roi-from-sf.html,0
+Workflow,Correcting a translated marker image,https://cttir.github.io/tutorials/tutorials/spatial-imaging/multiplex-channel-shift.html,1
+Workflow,Checking a cell table against a labelled mask,https://cttir.github.io/tutorials/tutorials/spatial-imaging/mask-label-table.html,0
+Workflow,A protein assay in Seurat and SpatialExperiment,https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-protein-assay.html,0
+Workflow,Seurat communities and a fixed marker rule,https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-graph-marker-calls.html,0
+Workflow,A neighbourhood comparison within each field,https://cttir.github.io/tutorials/tutorials/spatial-imaging/spatial-neighbour-null.html,0
+Workflow,Unequal numbers of fields per specimen,https://cttir.github.io/tutorials/tutorials/spatial-imaging/field-specimen-comparison.html,1

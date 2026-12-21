@@ -1,0 +1,5 @@
+x <- c(5,16,30)
+right <- x + c(2,2,3)
+out <- data.frame(Anchor = x, Moving = right, Corrected = right-median(right-x))
+print(out)
+write.csv(out, "calculation.csv", row.names = FALSE)

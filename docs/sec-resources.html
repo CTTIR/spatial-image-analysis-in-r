@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Tutorial index | Spatial Image Analysis in R</title>
 <meta name="author" content="R. Heller">
-<meta name="description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 278 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta name="description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 284 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and...">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Tutorial index | Spatial Image Analysis in R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://cttir.github.io/spatial-image-analysis-in-r/sec-resources.html">
 <meta property="og:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover-web.png">
-<meta property="og:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 278 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta property="og:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 284 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tutorial index | Spatial Image Analysis in R">
-<meta name="twitter:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 278 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta name="twitter:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 284 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and...">
 <meta name="twitter:image" content="https://cttir.github.io/spatial-image-analysis-in-r/images/cover-web.png">
 <!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-denominators-for-a-positive-signal.html"><span class="header-section-number">4</span> Denominators for a positive signal</a></li>
 <li><a class="" href="sec-ch-05-the-denominator-of-the-mean-degree.html"><span class="header-section-number">5</span> The denominator of the mean degree</a></li>
 <li><a class="" href="sec-ch-06-comparing-independent-images.html"><span class="header-section-number">6</span> Comparing independent images</a></li>
+<li><a class="" href="sec-ch-07-multiplex-channel-shift.html"><span class="header-section-number">7</span> Aligning channels before correcting spillover</a></li>
+<li><a class="" href="sec-ch-08-mask-label-table.html"><span class="header-section-number">8</span> Carrying object labels from masks into a table</a></li>
+<li><a class="" href="sec-ch-09-seurat-protein-assay.html"><span class="header-section-number">9</span> Moving protein measurements into Seurat</a></li>
+<li><a class="" href="sec-ch-10-seurat-graph-marker-calls.html"><span class="header-section-number">10</span> Comparing a feature graph with marker calls</a></li>
+<li><a class="" href="sec-ch-11-spatial-neighbour-null.html"><span class="header-section-number">11</span> Measuring neighbourhoods within a single field</a></li>
+<li><a class="" href="sec-ch-12-field-specimen-comparison.html"><span class="header-section-number">12</span> Comparing specimens with unequal numbers of fields</a></li>
 <li><a class="active" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -76,9 +82,21 @@
 <p><em>R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21</em></p>
 </div>
 <!-- page-provenance:end -->
-<p>The following 278 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The <a href="https://cttir.github.io/tutorials/">CTTIR tutorial collection</a> also includes related statistical methods.</p>
+<p>The following 284 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and results. The <a href="https://cttir.github.io/tutorials/">CTTIR tutorial collection</a> also includes related statistical methods.</p>
 <p>An example marked as a simulation illustrates a package interface using simulated values. It cannot establish the behaviour of the corresponding instrument.</p>
 <div class="filtertools"></div>
+<div id="sec-package-workflow" class="section level2 unnumbered">
+<h2>Imaging workflow<a class="anchor" aria-label="anchor" href="#sec-package-workflow"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/multiplex-channel-shift.html">Correcting a translated marker image</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/mask-label-table.html">Checking a cell table against a labelled mask</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-protein-assay.html">A protein assay in Seurat and SpatialExperiment</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/seurat-graph-marker-calls.html">Seurat communities and a fixed marker rule</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/spatial-neighbour-null.html">A neighbourhood comparison within each field</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/field-specimen-comparison.html">Unequal numbers of fields per specimen</a></li>
+</ul>
+</div>
 <div id="sec-package-bloodspottr" class="section level2 unnumbered">
 <h2>bloodspottR<a class="anchor" aria-label="anchor" href="#sec-package-bloodspottr"><i class="fas fa-link"></i></a>
 </h2>
@@ -646,12 +664,13 @@ main .book-downloads--unified a {min-height:40px;box-sizing:border-box;}
 </div>
 
 <nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav><div class="chapter-nav">
-<div class="prev"><a href="sec-ch-06-comparing-independent-images.html"><span class="header-section-number">6</span> Comparing independent images</a></div>
+<div class="prev"><a href="sec-ch-12-field-specimen-comparison.html"><span class="header-section-number">12</span> Comparing specimens with unequal numbers of fields</a></div>
 <div class="next"><a href="sec-colophon.html">Colophon</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-resources">Tutorial index</a></li>
+<li><a class="nav-link" href="#sec-package-workflow">Imaging workflow</a></li>
 <li><a class="nav-link" href="#sec-package-bloodspottr">bloodspottR</a></li>
 <li><a class="nav-link" href="#sec-package-cellreportr">cellreportR</a></li>
 <li><a class="nav-link" href="#sec-package-cellspecr">cellspecR</a></li>

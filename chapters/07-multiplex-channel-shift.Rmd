@@ -1,0 +1,90 @@
+# Aligning channels before correcting spillover {#sec-ch-07-multiplex-channel-shift}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+A narrow bright rim appears on one side of several objects in a multiplex image. Subtracting a fraction of another marker can produce just such a rim if the two channels refer to slightly different locations. Before estimating how strongly the signals are related, compare corresponding positions on the grid.
+
+The first two channels of a published field provide a reference for a controlled experiment. We retain the original second channel, add a known contribution from the first and displace the resulting image. The original measurements serve as a check on the numerical correction. The displacement and the additional signal have been introduced for this example.
+
+## A calculation by hand {#sec-ch-07-multiplex-channel-shift-calculation}
+
+Three reference marks move by two, two and three pixels. The median displacement is two. Subtraction of that value restores the first two positions exactly. The last differs by one pixel. Examine the direction and location of this residual before adding a rotation or a more flexible transformation. Three points in a small corner would tell us little about the opposite edge.
+
+```r
+x <- c(5,16,30)
+right <- x + c(2,2,3)
+out <- data.frame(Anchor = x, Moving = right, Corrected = right-median(right-x))
+print(out)
+```
+
+| Anchor | Moving | Corrected |
+| --- | --- | --- |
+| 5 | 7 | 5 |
+| 16 | 18 | 16 |
+| 30 | 33 | 31 |
+
+```{=html}
+<div class="measurement" data-lab="7" data-section="B7"></div>
+```
+
+## Correcting a translated marker image {#sec-ch-07-multiplex-channel-shift-measurement}
+
+Read the first field from pancreasImages. Check that the corresponding mask has the same dimensions and that the first channel is H3. Add a background of 0.4 units and a contribution of 0.16 times the H3 reading to the CD99 channel. Move the result by two positions along the first array dimension. The resulting strip of empty pixels lies outside the common field.
+
+Recover the shift from four landmark pairs. Restrict all comparisons to the same 98 by 100 positions, then subtract the known background and the contribution from the aligned reference. Comparing different supports at each step would make a change in error difficult to interpret.
+
+```{=html}
+<p class="lab-links"><a href="labs/7/calculation.R" download>Calculation in R</a> · <a href="labs/7/example.R" download>Complete R script</a> · <a href="labs/7/observations.csv" download>Data</a> · <a href="labs/7/comparison.csv" download>Results</a> · <a href="labs/7/comparison.png" download>Figure</a></p>
+```
+
+```r
+suppressPackageStartupMessages(library(cytomapper))
+data(pancreasImages, package = "cytomapper")
+data(pancreasMasks, package = "cytomapper")
+channels <- channelNames(pancreasImages)
+img <- as.array(pancreasImages[[1]])
+mask <- as.matrix(pancreasMasks[[1]])
+stopifnot(identical(dim(mask), dim(img)[1:2]), channels[1] == "H3")
+
+a <- img[, , 1]
+b <- img[, , 2]
+moving <- rbind(matrix(0, 2, 100), (b + .16*a + .4)[1:98, ])
+landmarks <- data.frame(x = c(14,32,55,78), moved = c(16,34,57,80))
+dx <- median(landmarks$moved - landmarks$x)
+i <- seq_len(nrow(a) - dx)
+aligned <- moving[i + dx, ]
+clean <- aligned - .4 - .16*a[i, ]
+target <- b[i, ]
+obs <- data.frame(expand.grid(x = i, y = 1:100), a = c(a[i, ]), b = c(target),
+                  raw = c(moving[i, ]), aligned = c(aligned), clean = c(clean))
+tab <- data.frame(Stage = c("Received", "Aligned", "Unmixed"),
+                  RMSE = sapply(list(moving[i, ], aligned, clean),
+                                function(z) sqrt(mean((z - target)^2))))
+stopifnot(tab$RMSE[3] < 1e-10)
+```
+
+| Stage | RMSE |
+| --- | --- |
+| Received | 11.037 |
+| Aligned | 2.6422 |
+| Unmixed | 3.3816e-16 |
+
+![The altered channel, its aligned version and the corrected signal on the common field.](images/7.png){width=98%}
+
+The root mean square deviation from the retained image drops from about 11.04 to 2.64 after alignment. Removing the two known contributions reduces it to rounding error. The common display transformation compresses high values. Read the numerical deviations on the original intensity scale. A visually convincing overlay alone cannot tell us whether the amounts subtracted were correct.
+
+## What changes with the assumption? {#sec-ch-07-multiplex-channel-shift-review}
+
+Change the assumed coefficient from 0.16 to 0.10 while leaving the simulated contamination unchanged. Remove the final exact recovery assertion for this sensitivity run. The signed difference should follow the H3 signal. In an acquired series the coefficient needs an independent reference. Report how you chose the transform, which part of the image remained available and where the residuals were largest.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spatial-imaging/multiplex-channel-shift.html) includes the [full plotting commands](https://github.com/CTTIR/spatial-image-analysis-in-r/blob/main/labs/7/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-07-multiplex-channel-shift-data}
+
+[Damond et al. (2019)](https://doi.org/10.1016/j.cmet.2018.11.014) published the imaging mass cytometry study. [Eling, Damond, Hoch and Bodenmiller](https://doi.org/10.1093/bioinformatics/btaa1061) made a small, documented subset available through [cytomapper](https://bioconductor.org/packages/cytomapper/).
+
+[Pau et al. (2010)](https://doi.org/10.1093/bioinformatics/btq046) developed EBImage, the image infrastructure underlying these crops.
