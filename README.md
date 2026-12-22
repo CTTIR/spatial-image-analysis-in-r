@@ -33,7 +33,7 @@ The third part follows public imaging mass cytometry data through registration, 
 
 Use the [laboratory guide](00-laboratory.Rmd) and the [recorded versions](labs/versions.csv) to rerun an example. Each directory in [labs](labs) contains an independent calculation and a package example. The 284 related tutorials are listed in [the index](labs/tutorials.csv).
 
-To render the book, run `python3 scripts/render.py` from the root with R, bookdown, bslib, downlit, xml2, Pandoc, XeLaTeX, DejaVu Sans Mono, Python and pypdf installed. The published edition is under `docs/`.
+To render the book, run `python3 scripts/render.py` from the root with R, bookdown, bslib, downlit, xml2, Pandoc, XeLaTeX, DejaVu Sans Mono, Python, lxml and pypdf installed. The published edition is under `docs/`. Keep this directory when rebuilding. The renderer verifies any approved chapter images against the review record, checks the published text and adds the images to the online edition only. Run `python3 scripts/validate.py` to check the published files without sending requests.
 
 ## Licence
 

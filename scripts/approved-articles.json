@@ -1,0 +1,25 @@
+{
+  "site": "https://cttir.github.io/spatial-image-analysis-in-r/",
+  "imprint": "sec-00-impressum.html",
+  "links": [
+    "https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html",
+    "https://cttir.github.io/website/impressum/",
+    "https://cttir.github.io/website/datenschutz/",
+    "https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html#vg-wort"
+  ],
+  "articles": {},
+  "readings": [
+    "sec-ch-01-the-boundary-between-two-objects.html",
+    "sec-ch-02-merging-and-splitting-objects.html",
+    "sec-ch-03-keeping-track-of-the-same-object-across-tiles.html",
+    "sec-ch-04-denominators-for-a-positive-signal.html",
+    "sec-ch-05-the-denominator-of-the-mean-degree.html",
+    "sec-ch-06-comparing-independent-images.html",
+    "sec-ch-07-multiplex-channel-shift.html",
+    "sec-ch-08-mask-label-table.html",
+    "sec-ch-09-seurat-protein-assay.html",
+    "sec-ch-10-seurat-graph-marker-calls.html",
+    "sec-ch-11-spatial-neighbour-null.html",
+    "sec-ch-12-field-specimen-comparison.html"
+  ]
+}

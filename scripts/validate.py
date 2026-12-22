@@ -1,8 +1,11 @@
 """Check results, local assets, code blocks and all published editions."""
 from pathlib import Path
+from publish_articles import publish, reviewed_images
 import os,json,csv,subprocess,re,zipfile,tempfile,shutil
 from pypdf import PdfReader
 os.chdir(Path(__file__).resolve().parents[1])
+slug = re.search('book_filename: "([^"]+)"', Path('_bookdown.yml').read_text())[1]
+publish(Path('docs'), slug, reviewed_images(Path('docs')), check=True)
 chapters=sorted(Path('chapters').glob('*.Rmd'))
 assert len(chapters)==12
 with tempfile.TemporaryDirectory() as d:

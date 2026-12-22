@@ -1,5 +1,6 @@
 """Render the book, its exercises and the distribution files from the same sources."""
 from pathlib import Path
+from publish_articles import publish, reviewed_images
 import shutil,json,re,subprocess,sys,html,os
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -8,6 +9,7 @@ def run(*args):
     subprocess.run(args,check=True)
 slug=re.search('book_filename: "([^"]+)"',Path('_bookdown.yml').read_text())[1]
 dest.mkdir(exist_ok=True)
+images = reviewed_images(dest)
 for fmt in ['bs4_book','epub_book','pdf_book']:
     run('Rscript','--vanilla','-e',f'options(tinytex.install_packages=FALSE,tinytex.tlmgr_update=FALSE); bookdown::render_book("index.Rmd",output_format="bookdown::{fmt}",quiet=TRUE)')
 for src in ['labs','style','images']:
@@ -61,5 +63,6 @@ for page in dest.glob('*.html'):
     if page.name=='404.html':
         t=t.replace('</main>','<p class="page-provenance">R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21</p></main>')
     page.write_text('\n'.join(s.rstrip() for s in t.splitlines()).rstrip()+'\n')
+publish(dest, slug, images)
 run(sys.executable,'scripts/check-book.py','docs','--book',slug)
 run(sys.executable,'scripts/validate.py')

@@ -2,7 +2,7 @@
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
-*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-22*
 :::
 <!-- page-provenance:end -->
 
@@ -43,4 +43,10 @@ For corrections, suggestions, or issues:
 
 ## VG WORT and your privacy {#vg-wort .unnumbered}
 
-This edition contains no VG WORT counting images. For information on the website and its services, see the [privacy notice](https://cttir.github.io/website/datenschutz/).
+This edition contains no VG WORT counting images.
+
+**Website statistics.** We use the self-hosted Plausible Analytics service at analytics.hellebo.de to understand which pages, downloads and external links readers use. Plausible works without cookies. You can block its script and still use the book. The [site privacy notice](https://cttir.github.io/website/datenschutz/) describes the data processed, the purpose of the analysis and your rights.
+
+**Anonymous reading statistics.** A separate counter at analytics.hellebo.de helps us assess readership. It records a page key, a broad request category and the status of any VG WORT counting image. In this edition the status is always “absent”. It distinguishes declared AI agents, other detected automation and unclassified browsers. A separate flag indicates referrals from AI services. These signals cannot establish who read the page or whether VG WORT credited a visit. The counter makes no extra image request.
+
+The counter keeps anonymous daily totals for 400 days, using Berlin time. It processes your IP address and browser identification string during the request without storing either. It uses no cookies or visitor identifiers and receives no query strings, full referrers or VG WORT codes. It honours Do Not Track, Global Privacy Control and the Plausible opt-out setting.
