@@ -7,7 +7,68 @@
     "https://cttir.github.io/website/datenschutz/",
     "https://cttir.github.io/spatial-image-analysis-in-r/sec-00-impressum.html#vg-wort"
   ],
-  "articles": {},
+  "articles": {
+    "sec-ch-01-the-boundary-between-two-objects.html": {
+      "characters": 2155,
+      "sha256": "6e20a2afdacce32659cbbfc82215e59637f5ada6619d4b70eade9c59f130f7f8",
+      "image_sha256": "42893cef2899f253091f08c5f1225930739b3ab31bf55d35d95448374e74f9ab"
+    },
+    "sec-ch-02-merging-and-splitting-objects.html": {
+      "characters": 2210,
+      "sha256": "974b9ed0821f04836a9f1d4a392cff6e2b26700e1f1f64561f66f436ecb6615d",
+      "image_sha256": "3541d86b0f938a21eafc8a9d99974b8308fcf9f3ffe0bf3f9d3bbf63555ed10c"
+    },
+    "sec-ch-03-keeping-track-of-the-same-object-across-tiles.html": {
+      "characters": 2159,
+      "sha256": "a50ca943e2ceead56c2b9c6bf3888563a629aca02c87d23862f894bfbdc9de6b",
+      "image_sha256": "b59d04b0be22bef6d23bce61cde25f178a4040158ae7bf3e99b65183fc78804c"
+    },
+    "sec-ch-04-denominators-for-a-positive-signal.html": {
+      "characters": 2205,
+      "sha256": "135a19244e96c2dc6f8bc39c622d64a8ed1e487e6fa5b1ec5dc75b20f9135a47",
+      "image_sha256": "b09a02dc0f14013c381967637040526fad9b12b52fa54a62ec8c7f66f34b1fc3"
+    },
+    "sec-ch-05-the-denominator-of-the-mean-degree.html": {
+      "characters": 2030,
+      "sha256": "972e547ddabe3393f91e54f1102a9ac0aab449a6e44f5e1143aea3c18f43664f",
+      "image_sha256": "247bd370d32983d26749544e828ef9dc79bc72a5829d81af7a1a7feab07ab600"
+    },
+    "sec-ch-06-comparing-independent-images.html": {
+      "characters": 2451,
+      "sha256": "635bdebd6070a7940592b07077f55a2f725901e3cd97e761b182197c1dd30723",
+      "image_sha256": "a2b542ca397bad62a8eaedb6beba74c900992f5abe1fea9d0f82eb41f456a1bc"
+    },
+    "sec-ch-07-multiplex-channel-shift.html": {
+      "characters": 2556,
+      "sha256": "80f3ca3766b71aa1cd10d9996ab3b50ca262109c92c0371bd169db8df456859c",
+      "image_sha256": "fe3a60083aa576c10143e0bf7d6a6f6f7e2f2c07087ce79880988ac55bbcdb6e"
+    },
+    "sec-ch-08-mask-label-table.html": {
+      "characters": 2480,
+      "sha256": "4bd386256da4edb845bf785d56b7e3115a4183b784f55850a0a3b6f0853041fc",
+      "image_sha256": "1177209639a24130491d78c5c8de8ac92f853e21fc815aa6bff586c4cd0f040a"
+    },
+    "sec-ch-09-seurat-protein-assay.html": {
+      "characters": 2646,
+      "sha256": "523f486b6e5e7e1fda98b4434de3c92575e08779d547818ad40a5ce2acc988ed",
+      "image_sha256": "80911e1f6925117e57da15a0e6946476cda78dbb67f2a2d9eab8b9c1b416a36c"
+    },
+    "sec-ch-10-seurat-graph-marker-calls.html": {
+      "characters": 2627,
+      "sha256": "c264721975c00aabd11a87806478a3497efb7a3ce28785e0e7caeaeb0d9bf0c5",
+      "image_sha256": "642eeff4b58dc019d3a0fa01145b6ffac59e0c3b9442a41dd741cdaee20e6a0d"
+    },
+    "sec-ch-11-spatial-neighbour-null.html": {
+      "characters": 2535,
+      "sha256": "d2d4435c3e72116fd6fb43ccde1b54adf44c9c49497faf1922c6946d436d0a79",
+      "image_sha256": "a5dc87fc487c7ea853d508f222152e44b2f1107eea168bb02030ee4a5d7bd4b7"
+    },
+    "sec-ch-12-field-specimen-comparison.html": {
+      "characters": 2423,
+      "sha256": "16390ec2ed11aca51e055c0a692641e2e594464db2625524a1f048fb851a3f5e",
+      "image_sha256": "e793fb908fd8a54c509368182f44cc36dd56058da570586aa549bc92d850bf84"
+    }
+  },
   "readings": [
     "sec-ch-01-the-boundary-between-two-objects.html",
     "sec-ch-02-merging-and-splitting-objects.html",
